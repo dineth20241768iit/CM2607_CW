@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.12.13)  13 DEC 2026 18:28
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.12.13)  13 DEC 2026 18:31
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1614,10 +1614,10 @@ Package rerunfilecheck Info: File `CM2607_Part01.out' has not changed.
 (rerunfilecheck)             Checksum: D1F77BDB97B74F1AE2EFFD62F844955F;4869.
  ) 
 Here is how much of TeX's memory you used:
- 33632 strings out of 402353
- 665502 string characters out of 5431261
- 1276577 words of memory out of 5000000
- 62468 multiletter control sequences out of 15000+600000
+ 33631 strings out of 402353
+ 665497 string characters out of 5431261
+ 1276558 words of memory out of 5000000
+ 62467 multiletter control sequences out of 15000+600000
  639589 words of font info for 139 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  116i,9n,121p,1131b,754s stack positions out of 10000i,1000n,20000p,200000b,200000s
