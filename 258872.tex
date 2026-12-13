@@ -186,7 +186,7 @@
     \renewcommand{\LaTeX}{\textrm{\Oldlatex}}
     % Document parameters
     % Document title
-    \title{CM2607\_Part01}
+    \title{258872}
     
     
     
@@ -413,16 +413,16 @@
     
 
     
-    Module leader: Prashan Rathnayeka
+    \textbf{CM2607 Advanced Mathematics for Data Science: Coursework Part
+01}
 
-Name: Dineth Induwara
-
-IIT\_ID: 20242768
-
-RGU\_ID: 258872
+Module leader: Prashan Rathnayeka\\
+Name: Dineth Induwara\\
+IIT ID: 20242768 \textbar{} RGU ID: 258872\\
+Repository: https://github.com/dineth20241768iit/CM2607\_CW
 
     \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{24}{\boxspacing}
+\prompt{In}{incolor}{1}{\boxspacing}
 \begin{Verbatim}[commandchars=\\\{\}]
 \PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{numpy}\PY{+w}{ }\PY{k}{as}\PY{+w}{ }\PY{n+nn}{np}
 \PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{sympy}\PY{+w}{ }\PY{k}{as}\PY{+w}{ }\PY{n+nn}{sp}
@@ -443,28 +443,18 @@ RGU\_ID: 258872
 numpy 2.5.5 | sympy 1.14.0
     \end{Verbatim}
 
-    \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
-
-\section{Task 01: Optimisation of a regularised
+    \section{Task 01: Optimisation of a regularised
 loss}\label{task-01-optimisation-of-a-regularised-loss}
 
 \[L(x,y) = (x-2)^2 + 2(y+1)^2 + xy + 0.1\,(x^4+y^4)\]
 
-The quadratic part pulls \((x,y)\) toward \((2,-1)\), the \(xy\) term
-couples the two parameters, and the quartic term \(0.1(x^4+y^4)\) is a
-regulariser that penalises large parameter values.
-
-    \subsection{1(a) Gradient and Hessian
-(SymPy)}\label{a-gradient-and-hessian-sympy}
-
-The coefficient \(0.1\) is entered as \texttt{Rational(1,10)} so SymPy
-keeps exact arithmetic.
+    \subsection{(a) Gradient and Hessian}\label{a-gradient-and-hessian}
 
     \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{25}{\boxspacing}
+\prompt{In}{incolor}{2}{\boxspacing}
 \begin{Verbatim}[commandchars=\\\{\}]
 \PY{n}{x}\PY{p}{,} \PY{n}{y} \PY{o}{=} \PY{n}{sp}\PY{o}{.}\PY{n}{symbols}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{x y}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{real}\PY{o}{=}\PY{k+kc}{True}\PY{p}{)}
-\PY{n}{c} \PY{o}{=} \PY{n}{sp}\PY{o}{.}\PY{n}{Rational}\PY{p}{(}\PY{l+m+mi}{1}\PY{p}{,} \PY{l+m+mi}{10}\PY{p}{)}                      \PY{c+c1}{\PYZsh{} regularisation coefficient}
+\PY{n}{c} \PY{o}{=} \PY{n}{sp}\PY{o}{.}\PY{n}{Rational}\PY{p}{(}\PY{l+m+mi}{1}\PY{p}{,} \PY{l+m+mi}{10}\PY{p}{)}
 \PY{n}{L} \PY{o}{=} \PY{p}{(}\PY{n}{x} \PY{o}{\PYZhy{}} \PY{l+m+mi}{2}\PY{p}{)}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2} \PY{o}{+} \PY{l+m+mi}{2}\PY{o}{*}\PY{p}{(}\PY{n}{y} \PY{o}{+} \PY{l+m+mi}{1}\PY{p}{)}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2} \PY{o}{+} \PY{n}{x}\PY{o}{*}\PY{n}{y} \PY{o}{+} \PY{n}{c}\PY{o}{*}\PY{p}{(}\PY{n}{x}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{4} \PY{o}{+} \PY{n}{y}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{4}\PY{p}{)}
 
 \PY{n}{grad\PYZus{}L} \PY{o}{=} \PY{n}{sp}\PY{o}{.}\PY{n}{Matrix}\PY{p}{(}\PY{p}{[}\PY{n}{sp}\PY{o}{.}\PY{n}{diff}\PY{p}{(}\PY{n}{L}\PY{p}{,} \PY{n}{v}\PY{p}{)} \PY{k}{for} \PY{n}{v} \PY{o+ow}{in} \PY{p}{(}\PY{n}{x}\PY{p}{,} \PY{n}{y}\PY{p}{)}\PY{p}{]}\PY{p}{)}\PY{o}{.}\PY{n}{applyfunc}\PY{p}{(}\PY{n}{sp}\PY{o}{.}\PY{n}{simplify}\PY{p}{)}
@@ -472,6 +462,11 @@ keeps exact arithmetic.
 
 \PY{n}{display}\PY{p}{(}\PY{n}{Math}\PY{p}{(}\PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{nabla L(x,y) = }\PY{l+s+s2}{\PYZdq{}} \PY{o}{+} \PY{n}{sp}\PY{o}{.}\PY{n}{latex}\PY{p}{(}\PY{n}{grad\PYZus{}L}\PY{p}{)}\PY{p}{)}\PY{p}{)}
 \PY{n}{display}\PY{p}{(}\PY{n}{Math}\PY{p}{(}\PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{H(x,y) = }\PY{l+s+s2}{\PYZdq{}} \PY{o}{+} \PY{n}{sp}\PY{o}{.}\PY{n}{latex}\PY{p}{(}\PY{n}{H\PYZus{}L}\PY{p}{)}\PY{p}{)}\PY{p}{)}
+
+\PY{n}{detH}   \PY{o}{=} \PY{n}{sp}\PY{o}{.}\PY{n}{expand}\PY{p}{(}\PY{n}{H\PYZus{}L}\PY{o}{.}\PY{n}{det}\PY{p}{(}\PY{p}{)}\PY{p}{)}
+\PY{n}{traceH} \PY{o}{=} \PY{n}{sp}\PY{o}{.}\PY{n}{expand}\PY{p}{(}\PY{n}{H\PYZus{}L}\PY{o}{.}\PY{n}{trace}\PY{p}{(}\PY{p}{)}\PY{p}{)}
+\PY{n}{display}\PY{p}{(}\PY{n}{Math}\PY{p}{(}\PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{det H = }\PY{l+s+s2}{\PYZdq{}} \PY{o}{+} \PY{n}{sp}\PY{o}{.}\PY{n}{latex}\PY{p}{(}\PY{n}{detH}\PY{p}{)}\PY{p}{)}\PY{p}{)}
+\PY{n}{display}\PY{p}{(}\PY{n}{Math}\PY{p}{(}\PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{operatorname}\PY{l+s+si}{\PYZob{}tr\PYZcb{}}\PY{l+s+s2}{ H = }\PY{l+s+s2}{\PYZdq{}} \PY{o}{+} \PY{n}{sp}\PY{o}{.}\PY{n}{latex}\PY{p}{(}\PY{n}{traceH}\PY{p}{)}\PY{p}{)}\PY{p}{)}
 \end{Verbatim}
 \end{tcolorbox}
 
@@ -481,24 +476,6 @@ keeps exact arithmetic.
     $\displaystyle H(x,y) = \left[\begin{matrix}\frac{6 x^{2}}{5} + 2 & 1\\1 & \frac{6 y^{2}}{5} + 4\end{matrix}\right]$
 
     
-    \textbf{Result (by hand, matches SymPy):}
-
-\[\nabla L = \begin{pmatrix} 2(x-2) + y + 0.4x^3 \\ 4(y+1) + x + 0.4y^3 \end{pmatrix}, \qquad
-H = \begin{pmatrix} 2 + 1.2x^2 & 1 \\ 1 & 4 + 1.2y^2 \end{pmatrix}\]
-
-\textbf{A global property of \(H\) (used in 1(c)).} The determinant and
-trace are
-
-    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{26}{\boxspacing}
-\begin{Verbatim}[commandchars=\\\{\}]
-\PY{n}{detH}   \PY{o}{=} \PY{n}{sp}\PY{o}{.}\PY{n}{expand}\PY{p}{(}\PY{n}{H\PYZus{}L}\PY{o}{.}\PY{n}{det}\PY{p}{(}\PY{p}{)}\PY{p}{)}
-\PY{n}{traceH} \PY{o}{=} \PY{n}{sp}\PY{o}{.}\PY{n}{expand}\PY{p}{(}\PY{n}{H\PYZus{}L}\PY{o}{.}\PY{n}{trace}\PY{p}{(}\PY{p}{)}\PY{p}{)}
-\PY{n}{display}\PY{p}{(}\PY{n}{Math}\PY{p}{(}\PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{det H = }\PY{l+s+s2}{\PYZdq{}} \PY{o}{+} \PY{n}{sp}\PY{o}{.}\PY{n}{latex}\PY{p}{(}\PY{n}{detH}\PY{p}{)}\PY{p}{)}\PY{p}{)}
-\PY{n}{display}\PY{p}{(}\PY{n}{Math}\PY{p}{(}\PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{operatorname}\PY{l+s+si}{\PYZob{}tr\PYZcb{}}\PY{l+s+s2}{ H = }\PY{l+s+s2}{\PYZdq{}} \PY{o}{+} \PY{n}{sp}\PY{o}{.}\PY{n}{latex}\PY{p}{(}\PY{n}{traceH}\PY{p}{)}\PY{p}{)}\PY{p}{)}
-\end{Verbatim}
-\end{tcolorbox}
-
     $\displaystyle \det H = \frac{36 x^{2} y^{2}}{25} + \frac{24 x^{2}}{5} + \frac{12 y^{2}}{5} + 7$
 
     
@@ -506,22 +483,17 @@ trace are
 
     
     \(\det H = 7 + 4.8x^2 + 2.4y^2 + 1.44x^2y^2 \ge 7 > 0\) and
-\(\operatorname{tr}H = 6 + 1.2x^2 + 1.2y^2 > 0\) for \textbf{every}
-\((x,y)\), so \(H\) is positive definite everywhere. That makes \(L\)
-\textbf{strictly convex} on \(\mathbb{R}^2\), so it has at most one
-stationary point, and any stationary point is the \textbf{unique global
-minimum}.
+\(\operatorname{tr}H = 6 + 1.2x^2 + 1.2y^2 > 0\) for every \((x,y)\), so
+both eigenvalues of \(H\) are positive everywhere. \(H\) is positive
+definite on \(\mathbb{R}^2\), hence \(L\) is strictly convex. A strictly
+convex function has at most one stationary point, and \(L\) is coercive
+(quartic growth), so it has exactly one: the global minimum.
 
-    \subsubsection{\texorpdfstring{Numerical versions of \(L\),
-\(\nabla L\),
-\(H\)}{Numerical versions of L, \textbackslash nabla L, H}}\label{numerical-versions-of-l-nabla-l-h}
-
-These are transcribed from the SymPy output above and then checked
-against \texttt{sp.lambdify}, so the optimiser uses exactly the derived
-expressions.
+    Numerical versions of \(L\), \(\nabla L\), \(H\), checked against the
+SymPy expressions via \texttt{lambdify}:
 
     \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{27}{\boxspacing}
+\prompt{In}{incolor}{3}{\boxspacing}
 \begin{Verbatim}[commandchars=\\\{\}]
 \PY{k}{def}\PY{+w}{ }\PY{n+nf}{L\PYZus{}np}\PY{p}{(}\PY{n}{p}\PY{p}{,} \PY{n}{c}\PY{o}{=}\PY{l+m+mf}{0.1}\PY{p}{)}\PY{p}{:}
     \PY{n}{x\PYZus{}}\PY{p}{,} \PY{n}{y\PYZus{}} \PY{o}{=} \PY{n}{p}
@@ -536,13 +508,7 @@ expressions.
     \PY{n}{x\PYZus{}}\PY{p}{,} \PY{n}{y\PYZus{}} \PY{o}{=} \PY{n}{p}
     \PY{k}{return} \PY{n}{np}\PY{o}{.}\PY{n}{array}\PY{p}{(}\PY{p}{[}\PY{p}{[}\PY{l+m+mi}{2} \PY{o}{+} \PY{l+m+mi}{12}\PY{o}{*}\PY{n}{c}\PY{o}{*}\PY{n}{x\PYZus{}}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}\PY{p}{,} \PY{l+m+mf}{1.0}\PY{p}{]}\PY{p}{,}
                      \PY{p}{[}\PY{l+m+mf}{1.0}\PY{p}{,} \PY{l+m+mi}{4} \PY{o}{+} \PY{l+m+mi}{12}\PY{o}{*}\PY{n}{c}\PY{o}{*}\PY{n}{y\PYZus{}}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}\PY{p}{]}\PY{p}{]}\PY{p}{)}
-\end{Verbatim}
-\end{tcolorbox}
 
-    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{28}{\boxspacing}
-\begin{Verbatim}[commandchars=\\\{\}]
-\PY{c+c1}{\PYZsh{} consistency check: hand\PYZhy{}coded NumPy functions == SymPy lambdified expressions}
 \PY{n}{L\PYZus{}sym}    \PY{o}{=} \PY{n}{sp}\PY{o}{.}\PY{n}{lambdify}\PY{p}{(}\PY{p}{(}\PY{n}{x}\PY{p}{,} \PY{n}{y}\PY{p}{)}\PY{p}{,} \PY{n}{L}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{numpy}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
 \PY{n}{grad\PYZus{}sym} \PY{o}{=} \PY{n}{sp}\PY{o}{.}\PY{n}{lambdify}\PY{p}{(}\PY{p}{(}\PY{n}{x}\PY{p}{,} \PY{n}{y}\PY{p}{)}\PY{p}{,} \PY{n}{grad\PYZus{}L}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{numpy}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
 \PY{n}{hess\PYZus{}sym} \PY{o}{=} \PY{n}{sp}\PY{o}{.}\PY{n}{lambdify}\PY{p}{(}\PY{p}{(}\PY{n}{x}\PY{p}{,} \PY{n}{y}\PY{p}{)}\PY{p}{,} \PY{n}{H\PYZus{}L}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{numpy}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
@@ -560,26 +526,28 @@ expressions.
 NumPy functions agree with SymPy at 20 random points.
     \end{Verbatim}
 
-    \subsection{1(b) Numerical stationary point
-(BFGS)}\label{b-numerical-stationary-point-bfgs}
+    \subsection{(b) Numerical stationary
+point}\label{b-numerical-stationary-point}
 
-\textbf{Method:} \texttt{scipy.optimize.minimize} with \textbf{BFGS}, a
-quasi-Newton method. It builds an approximation to the inverse Hessian
-from successive gradient differences and does a line search along each
-step. The exact gradient is supplied through \texttt{jac}, so no finite
-differencing is needed.
+    \begin{itemize}
+\tightlist
+\item
+  \textbf{Method:} \texttt{scipy.optimize.minimize},
+  \texttt{method=\textquotesingle{}BFGS\textquotesingle{}}
+  (quasi-Newton, line search), exact gradient supplied through
+  \texttt{jac}.
+\item
+  \textbf{Stopping criterion:} \(\|\nabla L\|_\infty < 10^{-10}\)
+  (\texttt{gtol=1e-10}).
+\item
+  \textbf{Start:} \((x,y)=(0,0)\).
+\end{itemize}
 
-\textbf{Why BFGS:} \(L\) is smooth and strictly convex, so a
-quasi-Newton method converges superlinearly to the unique minimum.
-Minimising \(L\) gives a point where \(\nabla L = 0\), which is exactly
-a stationary point. A \texttt{callback} records each iterate for the
-path in 1(d).
-
-\textbf{Stopping criterion:} terminate when \(\|\nabla L\|_\infty <\)
-\texttt{gtol} \(= 10^{-10}\).
+\(L\) is smooth and strictly convex, so the minimiser returned is the
+unique point where \(\nabla L = 0\).
 
     \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{29}{\boxspacing}
+\prompt{In}{incolor}{4}{\boxspacing}
 \begin{Verbatim}[commandchars=\\\{\}]
 \PY{n}{x0} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{array}\PY{p}{(}\PY{p}{[}\PY{l+m+mf}{0.0}\PY{p}{,} \PY{l+m+mf}{0.0}\PY{p}{]}\PY{p}{)}
 \PY{n}{path} \PY{o}{=} \PY{p}{[}\PY{n}{x0}\PY{o}{.}\PY{n}{copy}\PY{p}{(}\PY{p}{)}\PY{p}{]}
@@ -590,27 +558,28 @@ path in 1(d).
 \PY{n}{p\PYZus{}star} \PY{o}{=} \PY{n}{res}\PY{o}{.}\PY{n}{x}
 
 \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{success          : }\PY{l+s+si}{\PYZob{}}\PY{n}{res}\PY{o}{.}\PY{n}{success}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{  (}\PY{l+s+si}{\PYZob{}}\PY{n}{res}\PY{o}{.}\PY{n}{message}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
-\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{iterations       : }\PY{l+s+si}{\PYZob{}}\PY{n}{res}\PY{o}{.}\PY{n}{nit}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{   (function evals }\PY{l+s+si}{\PYZob{}}\PY{n}{res}\PY{o}{.}\PY{n}{nfev}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{, gradient evals }\PY{l+s+si}{\PYZob{}}\PY{n}{res}\PY{o}{.}\PY{n}{njev}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{iterations       : }\PY{l+s+si}{\PYZob{}}\PY{n}{res}\PY{o}{.}\PY{n}{nit}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{  (function evals }\PY{l+s+si}{\PYZob{}}\PY{n}{res}\PY{o}{.}\PY{n}{nfev}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{, gradient evals }\PY{l+s+si}{\PYZob{}}\PY{n}{res}\PY{o}{.}\PY{n}{njev}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
 \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{stationary point : x* = }\PY{l+s+si}{\PYZob{}}\PY{n}{p\PYZus{}star}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.10f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{,  y* = }\PY{l+s+si}{\PYZob{}}\PY{n}{p\PYZus{}star}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.10f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
 \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{||grad L||\PYZus{}2     : }\PY{l+s+si}{\PYZob{}}\PY{n}{np}\PY{o}{.}\PY{n}{linalg}\PY{o}{.}\PY{n}{norm}\PY{p}{(}\PY{n}{grad\PYZus{}np}\PY{p}{(}\PY{n}{p\PYZus{}star}\PY{p}{)}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.3e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{||grad L||\PYZus{}inf   : }\PY{l+s+si}{\PYZob{}}\PY{n}{np}\PY{o}{.}\PY{n}{linalg}\PY{o}{.}\PY{n}{norm}\PY{p}{(}\PY{n}{grad\PYZus{}np}\PY{p}{(}\PY{n}{p\PYZus{}star}\PY{p}{)}\PY{p}{,}\PY{+w}{ }\PY{n}{np}\PY{o}{.}\PY{n}{inf}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.3e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
 \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L(x*, y*)        : }\PY{l+s+si}{\PYZob{}}\PY{n}{L\PYZus{}np}\PY{p}{(}\PY{n}{p\PYZus{}star}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.10f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
 \end{Verbatim}
 \end{tcolorbox}
 
     \begin{Verbatim}[commandchars=\\\{\}]
 success          : True  (Optimization terminated successfully.)
-iterations       : 10   (function evals 13, gradient evals 13)
+iterations       : 10  (function evals 13, gradient evals 13)
 stationary point : x* = 1.6753969140,  y* = -1.2318992048
 ||grad L||\_2     : 3.955e-12
+||grad L||\_inf   : 3.735e-12
 L(x*, y*)        : -0.8327953588
     \end{Verbatim}
 
-    \textbf{Independent check:} solve \(\nabla L = 0\) directly with
-Newton's method using the exact Hessian. This should give the same
-point.
+    Independent check: Newton's method on \(\nabla L=0\) with the exact
+Hessian.
 
     \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{30}{\boxspacing}
+\prompt{In}{incolor}{5}{\boxspacing}
 \begin{Verbatim}[commandchars=\\\{\}]
 \PY{n}{p} \PY{o}{=} \PY{n}{x0}\PY{o}{.}\PY{n}{copy}\PY{p}{(}\PY{p}{)}
 \PY{k}{for} \PY{n}{k} \PY{o+ow}{in} \PY{n+nb}{range}\PY{p}{(}\PY{l+m+mi}{50}\PY{p}{)}\PY{p}{:}
@@ -618,26 +587,34 @@ point.
     \PY{n}{p} \PY{o}{\PYZhy{}}\PY{o}{=} \PY{n}{step}
     \PY{k}{if} \PY{n}{np}\PY{o}{.}\PY{n}{linalg}\PY{o}{.}\PY{n}{norm}\PY{p}{(}\PY{n}{step}\PY{p}{)} \PY{o}{\PYZlt{}} \PY{l+m+mf}{1e\PYZhy{}14}\PY{p}{:}
         \PY{k}{break}
-\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Newton: }\PY{l+s+si}{\PYZob{}}\PY{n}{p}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ after }\PY{l+s+si}{\PYZob{}}\PY{n}{k}\PY{o}{+}\PY{l+m+mi}{1}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ iterations, |difference from BFGS| = }\PY{l+s+si}{\PYZob{}}\PY{n}{np}\PY{o}{.}\PY{n}{linalg}\PY{o}{.}\PY{n}{norm}\PY{p}{(}\PY{n}{p}\PY{+w}{ }\PY{o}{\PYZhy{}}\PY{+w}{ }\PY{n}{p\PYZus{}star}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.2e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Newton point: }\PY{l+s+si}{\PYZob{}}\PY{n}{p}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ after }\PY{l+s+si}{\PYZob{}}\PY{n}{k}\PY{o}{+}\PY{l+m+mi}{1}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ iterations}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{|Newton \PYZhy{} BFGS| = }\PY{l+s+si}{\PYZob{}}\PY{n}{np}\PY{o}{.}\PY{n}{linalg}\PY{o}{.}\PY{n}{norm}\PY{p}{(}\PY{n}{p}\PY{+w}{ }\PY{o}{\PYZhy{}}\PY{+w}{ }\PY{n}{p\PYZus{}star}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.2e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
 \end{Verbatim}
 \end{tcolorbox}
 
     \begin{Verbatim}[commandchars=\\\{\}]
-Newton: [ 1.675396914  -1.2318992048] after 8 iterations, |difference from BFGS|
-= 8.40e-13
+Newton point: [ 1.675396914  -1.2318992048] after 8 iterations
+|Newton - BFGS| = 8.40e-13
     \end{Verbatim}
 
-    \subsection{1(c) Classification using the Hessian
-eigenvalues}\label{c-classification-using-the-hessian-eigenvalues}
+    \subsection{(c) Classification using Hessian
+eigenvalues}\label{c-classification-using-hessian-eigenvalues}
 
     \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{31}{\boxspacing}
+\prompt{In}{incolor}{6}{\boxspacing}
 \begin{Verbatim}[commandchars=\\\{\}]
 \PY{n}{H\PYZus{}star} \PY{o}{=} \PY{n}{hess\PYZus{}np}\PY{p}{(}\PY{n}{p\PYZus{}star}\PY{p}{)}
-\PY{n}{eig} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{linalg}\PY{o}{.}\PY{n}{eigvalsh}\PY{p}{(}\PY{n}{H\PYZus{}star}\PY{p}{)}           \PY{c+c1}{\PYZsh{} symmetric matrix \PYZhy{}\PYZgt{} real eigenvalues}
+\PY{n}{eig}\PY{p}{,} \PY{n}{vec} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{linalg}\PY{o}{.}\PY{n}{eigh}\PY{p}{(}\PY{n}{H\PYZus{}star}\PY{p}{)}
 \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{H(x*, y*) =}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{H\PYZus{}star}\PY{p}{)}
-\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{eigenvalues:}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{eig}\PY{p}{)}
-\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{det H =}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{np}\PY{o}{.}\PY{n}{linalg}\PY{o}{.}\PY{n}{det}\PY{p}{(}\PY{n}{H\PYZus{}star}\PY{p}{)}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  cond(H) =}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{eig}\PY{o}{.}\PY{n}{max}\PY{p}{(}\PY{p}{)}\PY{o}{/}\PY{n}{eig}\PY{o}{.}\PY{n}{min}\PY{p}{(}\PY{p}{)}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{eigenvalues  :}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{eig}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{det H        :}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{np}\PY{o}{.}\PY{n}{linalg}\PY{o}{.}\PY{n}{det}\PY{p}{(}\PY{n}{H\PYZus{}star}\PY{p}{)}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{cond(H)      :}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{eig}\PY{o}{.}\PY{n}{max}\PY{p}{(}\PY{p}{)}\PY{o}{/}\PY{n}{eig}\PY{o}{.}\PY{n}{min}\PY{p}{(}\PY{p}{)}\PY{p}{)}
+\PY{n}{ang} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{degrees}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{arctan2}\PY{p}{(}\PY{n}{vec}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{,} \PY{l+m+mi}{0}\PY{p}{]}\PY{p}{,} \PY{n}{vec}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{,} \PY{l+m+mi}{0}\PY{p}{]}\PY{p}{)}\PY{p}{)}
+\PY{n}{ang} \PY{o}{=} \PY{n}{ang} \PY{o}{\PYZhy{}} \PY{l+m+mi}{180} \PY{k}{if} \PY{n}{ang} \PY{o}{\PYZgt{}} \PY{l+m+mi}{90} \PY{k}{else} \PY{n}{ang}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{axis of smallest eigenvalue: }\PY{l+s+si}{\PYZob{}}\PY{n}{ang}\PY{l+s+si}{:}\PY{l+s+s2}{.1f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ deg from the x\PYZhy{}axis}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n}{H\PYZus{}star\PYZus{}sym} \PY{o}{=} \PY{n}{H\PYZus{}L}\PY{o}{.}\PY{n}{subs}\PY{p}{(}\PY{p}{\PYZob{}}\PY{n}{x}\PY{p}{:} \PY{n}{p\PYZus{}star}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{p}{,} \PY{n}{y}\PY{p}{:} \PY{n}{p\PYZus{}star}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{p}{\PYZcb{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{SymPy eigenvalues:}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{p}{[}\PY{n}{sp}\PY{o}{.}\PY{n}{N}\PY{p}{(}\PY{n}{ev}\PY{p}{,} \PY{l+m+mi}{12}\PY{p}{)} \PY{k}{for} \PY{n}{ev} \PY{o+ow}{in} \PY{n}{H\PYZus{}star\PYZus{}sym}\PY{o}{.}\PY{n}{eigenvals}\PY{p}{(}\PY{p}{)}\PY{p}{]}\PY{p}{)}
 \end{Verbatim}
 \end{tcolorbox}
 
@@ -645,55 +622,43 @@ eigenvalues}\label{c-classification-using-the-hessian-eigenvalues}
 H(x*, y*) =
  [[5.3683457832 1.          ]
  [1.           5.8210907808]]
-eigenvalues: [4.5694161274 6.6200204366]
-det H = 30.249628147205613   cond(H) = 1.4487672499052193
+eigenvalues  : [4.5694161274 6.6200204366]
+det H        : 30.249628147205613
+cond(H)      : 1.4487672499052193
+axis of smallest eigenvalue: -38.6 deg from the x-axis
+SymPy eigenvalues: [4.56941612745, 6.62002043664]
     \end{Verbatim}
 
-    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{32}{\boxspacing}
-\begin{Verbatim}[commandchars=\\\{\}]
-\PY{c+c1}{\PYZsh{} same eigenvalues exactly from SymPy at the computed point}
-\PY{n}{H\PYZus{}star\PYZus{}sym} \PY{o}{=} \PY{n}{H\PYZus{}L}\PY{o}{.}\PY{n}{subs}\PY{p}{(}\PY{p}{\PYZob{}}\PY{n}{x}\PY{p}{:} \PY{n}{p\PYZus{}star}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{p}{,} \PY{n}{y}\PY{p}{:} \PY{n}{p\PYZus{}star}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{p}{\PYZcb{}}\PY{p}{)}
-\PY{n+nb}{print}\PY{p}{(}\PY{p}{[}\PY{n}{sp}\PY{o}{.}\PY{n}{N}\PY{p}{(}\PY{n}{ev}\PY{p}{,} \PY{l+m+mi}{12}\PY{p}{)} \PY{k}{for} \PY{n}{ev} \PY{o+ow}{in} \PY{n}{H\PYZus{}star\PYZus{}sym}\PY{o}{.}\PY{n}{eigenvals}\PY{p}{(}\PY{p}{)}\PY{p}{]}\PY{p}{)}
-\end{Verbatim}
-\end{tcolorbox}
-
-    \begin{Verbatim}[commandchars=\\\{\}]
-[4.56941612745, 6.62002043664]
-    \end{Verbatim}
-
-    \textbf{Classification: strict local minimum, and in fact the unique
-global minimum.}
+    \textbf{Classification: strict local minimum, which is the unique global
+minimum.}
 
 \begin{itemize}
 \tightlist
 \item
-  Both eigenvalues of \(H(x^*,y^*)\) are strictly positive, so \(H\) is
-  positive definite there. By the second-derivative test, \((x^*,y^*)\)
-  is a strict \textbf{local minimum}. A saddle would have eigenvalues of
-  opposite sign, and a maximum would have both negative.
+  Both eigenvalues (\(\approx 4.57\) and \(6.62\)) are strictly
+  positive, so \(H(x^*,y^*)\) is positive definite and the
+  second-derivative test gives a strict local minimum. A saddle would
+  need eigenvalues of opposite sign and a maximum would need both
+  negative.
 \item
-  The eigenvalues (about 4.57 and 6.62) are far from zero, so the test
-  is not borderline and rounding cannot change the sign.
+  Both eigenvalues are far from zero, so the test is not borderline.
 \item
-  1(a) showed \(H\) is positive definite at \textbf{every} point, which
-  makes \(L\) strictly convex. That upgrades the result: this is the
-  \textbf{only} stationary point and the \textbf{global} minimiser.
+  Part (a) showed \(H \succ 0\) everywhere, so \(L\) is strictly convex
+  and this is the only stationary point.
 \item
-  Supporting evidence: \(\|\nabla L\| \approx 10^{-11}\) at the point,
-  Newton's method converges to the same point independently, and the
-  contour plot below shows closed, nested level curves around it.
+  Supporting evidence: \(\|\nabla L\|\approx 4\times10^{-12}\) at the
+  point, Newton's method reaches the same point, and the contours in (d)
+  are closed nested curves around it.
 \end{itemize}
 
-    \subsection{1(d) Contour plot with optimisation
-path}\label{d-contour-plot-with-optimisation-path}
+    \subsection{(d) Contour plot}\label{d-contour-plot}
 
-A 400×400 grid on \([-3,3]\times[-3,2]\) is plenty to give smooth
-contours. The levels are spaced quadratically so the region near the
-minimum (where \(L\) is flat) gets more contour lines.
+    Grid: \(400\times400\) on \([-3,3]\times[-3,2]\). Contour levels are
+spaced quadratically above \(L_{\min}\) so the flat region near the
+minimum is resolved.
 
     \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{33}{\boxspacing}
+\prompt{In}{incolor}{7}{\boxspacing}
 \begin{Verbatim}[commandchars=\\\{\}]
 \PY{n}{xs} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{linspace}\PY{p}{(}\PY{o}{\PYZhy{}}\PY{l+m+mi}{3}\PY{p}{,} \PY{l+m+mi}{3}\PY{p}{,} \PY{l+m+mi}{400}\PY{p}{)}
 \PY{n}{ys} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{linspace}\PY{p}{(}\PY{o}{\PYZhy{}}\PY{l+m+mi}{3}\PY{p}{,} \PY{l+m+mi}{2}\PY{p}{,} \PY{l+m+mi}{400}\PY{p}{)}
@@ -707,7 +672,7 @@ minimum (where \(L\) is flat) gets more contour lines.
 \PY{n}{cf} \PY{o}{=} \PY{n}{ax}\PY{o}{.}\PY{n}{contourf}\PY{p}{(}\PY{n}{X}\PY{p}{,} \PY{n}{Y}\PY{p}{,} \PY{n}{Z}\PY{p}{,} \PY{n}{levels}\PY{o}{=}\PY{n}{levels}\PY{p}{,} \PY{n}{cmap}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{viridis}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{alpha}\PY{o}{=}\PY{l+m+mf}{0.85}\PY{p}{)}
 \PY{n}{ax}\PY{o}{.}\PY{n}{contour}\PY{p}{(}\PY{n}{X}\PY{p}{,} \PY{n}{Y}\PY{p}{,} \PY{n}{Z}\PY{p}{,} \PY{n}{levels}\PY{o}{=}\PY{n}{levels}\PY{p}{,} \PY{n}{colors}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{k}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{linewidths}\PY{o}{=}\PY{l+m+mf}{0.4}\PY{p}{,} \PY{n}{alpha}\PY{o}{=}\PY{l+m+mf}{0.5}\PY{p}{)}
 \PY{n}{fig}\PY{o}{.}\PY{n}{colorbar}\PY{p}{(}\PY{n}{cf}\PY{p}{,} \PY{n}{ax}\PY{o}{=}\PY{n}{ax}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+sa}{r}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZdl{}L(x,y)\PYZdl{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
-\PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{path}\PY{p}{[}\PY{p}{:}\PY{p}{,} \PY{l+m+mi}{0}\PY{p}{]}\PY{p}{,} \PY{n}{path}\PY{p}{[}\PY{p}{:}\PY{p}{,} \PY{l+m+mi}{1}\PY{p}{]}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{o\PYZhy{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{white}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{ms}\PY{o}{=}\PY{l+m+mi}{4}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mf}{1.5}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+sa}{f}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{BFGS path (}\PY{l+s+si}{\PYZob{}}\PY{n+nb}{len}\PY{p}{(}\PY{n}{path}\PY{p}{)}\PY{o}{\PYZhy{}}\PY{l+m+mi}{1}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{ steps)}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{path}\PY{p}{[}\PY{p}{:}\PY{p}{,} \PY{l+m+mi}{0}\PY{p}{]}\PY{p}{,} \PY{n}{path}\PY{p}{[}\PY{p}{:}\PY{p}{,} \PY{l+m+mi}{1}\PY{p}{]}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{o\PYZhy{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{white}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{ms}\PY{o}{=}\PY{l+m+mi}{4}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mf}{1.5}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+sa}{f}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{BFGS path (}\PY{l+s+si}{\PYZob{}}\PY{n+nb}{len}\PY{p}{(}\PY{n}{path}\PY{p}{)}\PY{o}{\PYZhy{}}\PY{l+m+mi}{1}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{ iterations)}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
 \PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{o}{*}\PY{n}{x0}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{s}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{red}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{ms}\PY{o}{=}\PY{l+m+mi}{10}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{start (0, 0)}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
 \PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{o}{*}\PY{n}{p\PYZus{}star}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{*}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{gold}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{mec}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{k}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{ms}\PY{o}{=}\PY{l+m+mi}{18}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+sa}{f}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{minimum (}\PY{l+s+si}{\PYZob{}}\PY{n}{p\PYZus{}star}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s1}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{, }\PY{l+s+si}{\PYZob{}}\PY{n}{p\PYZus{}star}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s1}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{)}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
 \PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}xlabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZdl{}x\PYZdl{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{p}{;} \PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}ylabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZdl{}y\PYZdl{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
@@ -718,26 +683,28 @@ minimum (where \(L\) is flat) gets more contour lines.
 \end{tcolorbox}
 
     \begin{center}
-    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{CM2607_Part01_files/CM2607_Part01_20_0.png}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{258872_files/258872_18_0.png}
     \end{center}
     { \hspace*{\fill} \\}
     
-    The level sets are closed, convex curves around a single point, which
-matches the convexity proof. Near the minimum they are almost circular,
-because the Hessian's condition number is only about 1.45. The
-off-diagonal \(xy\) term tilts the principal axes slightly. Farther out,
-the quartic term makes the walls rise steeply, so the contours get
-closer together. This easy, well-conditioned geometry is why BFGS
-converges in about 10 iterations.
+    The level sets are closed, convex curves around a single point,
+consistent with strict convexity. Near the minimum the Hessian condition
+number is only about 1.45, so the contours are close to circular (mildly
+elongated). Because the diagonal entries of \(H\) are nearly equal, the
+off-diagonal \(xy\) coupling fixes the orientation of that elongation:
+the long axis lies about \(39^\circ\) below the \(x\)-axis, along the
+direction \((1,-1)\). Farther out the quartic term makes the walls
+steeper and the contours closer together.
 
-    \subsection{1(e) Sensitivity to the regularisation
+    \subsection{(e) Sensitivity to the regularisation
 coefficient}\label{e-sensitivity-to-the-regularisation-coefficient}
 
-Replace \(0.1\) by \(c = 0.1+\delta\) with \(\delta\in\{-0.02,\,0.02\}\)
-and re-optimise from the same start with the same tolerance.
+    The coefficient \(0.1\) is replaced by \(c = 0.1+\delta\),
+\(\delta\in\{-0.02, +0.02\}\). Each case is re-optimised from \((0,0)\)
+with the same tolerance.
 
     \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{34}{\boxspacing}
+\prompt{In}{incolor}{8}{\boxspacing}
 \begin{Verbatim}[commandchars=\\\{\}]
 \PY{n}{rows} \PY{o}{=} \PY{p}{[}\PY{p}{]}
 \PY{k}{for} \PY{n}{delta} \PY{o+ow}{in} \PY{p}{(}\PY{o}{\PYZhy{}}\PY{l+m+mf}{0.02}\PY{p}{,} \PY{l+m+mf}{0.0}\PY{p}{,} \PY{l+m+mf}{0.02}\PY{p}{)}\PY{p}{:}
@@ -749,20 +716,23 @@ and re-optimise from the same start with the same tolerance.
 \PY{k}{for} \PY{n}{d}\PY{p}{,} \PY{n}{cc}\PY{p}{,} \PY{n}{xo}\PY{p}{,} \PY{n}{yo}\PY{p}{,} \PY{n}{Lo}\PY{p}{,} \PY{n}{sh} \PY{o+ow}{in} \PY{n}{rows}\PY{p}{:}
     \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{d}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}6.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{n}{cc}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}5.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{n}{xo}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}13.8f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{n}{yo}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}13.8f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{n}{Lo}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}13.8f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{n}{sh}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}11.3e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
 
-\PY{c+c1}{\PYZsh{} central finite\PYZhy{}difference sensitivity of the optimum to c}
-\PY{n}{fd} \PY{o}{=} \PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{array}\PY{p}{(}\PY{n}{rows}\PY{p}{[}\PY{l+m+mi}{2}\PY{p}{]}\PY{p}{[}\PY{l+m+mi}{2}\PY{p}{:}\PY{l+m+mi}{4}\PY{p}{]}\PY{p}{)} \PY{o}{\PYZhy{}} \PY{n}{np}\PY{o}{.}\PY{n}{array}\PY{p}{(}\PY{n}{rows}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{p}{[}\PY{l+m+mi}{2}\PY{p}{:}\PY{l+m+mi}{4}\PY{p}{]}\PY{p}{)}\PY{p}{)} \PY{o}{/} \PY{l+m+mf}{0.04}
+\PY{c+c1}{\PYZsh{} central finite difference}
+\PY{n}{fd}  \PY{o}{=} \PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{array}\PY{p}{(}\PY{n}{rows}\PY{p}{[}\PY{l+m+mi}{2}\PY{p}{]}\PY{p}{[}\PY{l+m+mi}{2}\PY{p}{:}\PY{l+m+mi}{4}\PY{p}{]}\PY{p}{)} \PY{o}{\PYZhy{}} \PY{n}{np}\PY{o}{.}\PY{n}{array}\PY{p}{(}\PY{n}{rows}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{p}{[}\PY{l+m+mi}{2}\PY{p}{:}\PY{l+m+mi}{4}\PY{p}{]}\PY{p}{)}\PY{p}{)} \PY{o}{/} \PY{l+m+mf}{0.04}
 \PY{n}{fdL} \PY{o}{=} \PY{p}{(}\PY{n}{rows}\PY{p}{[}\PY{l+m+mi}{2}\PY{p}{]}\PY{p}{[}\PY{l+m+mi}{4}\PY{p}{]} \PY{o}{\PYZhy{}} \PY{n}{rows}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{p}{[}\PY{l+m+mi}{4}\PY{p}{]}\PY{p}{)} \PY{o}{/} \PY{l+m+mf}{0.04}
 
-\PY{c+c1}{\PYZsh{} cross\PYZhy{}check with the implicit function theorem: grad L(p*(c), c) = 0}
-\PY{c+c1}{\PYZsh{}   =\PYZgt{}  dp*/dc = \PYZhy{}H\PYZca{}\PYZob{}\PYZhy{}1\PYZcb{} * d(grad L)/dc,   d(grad L)/dc = [4x\PYZca{}3, 4y\PYZca{}3]}
+\PY{c+c1}{\PYZsh{} implicit function theorem: grad L(p*(c), c) = 0  =\PYZgt{}  dp*/dc = \PYZhy{}H\PYZca{}\PYZob{}\PYZhy{}1\PYZcb{} [4x\PYZca{}3, 4y\PYZca{}3]}
 \PY{n}{dgrad\PYZus{}dc} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{array}\PY{p}{(}\PY{p}{[}\PY{l+m+mi}{4}\PY{o}{*}\PY{n}{p\PYZus{}star}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{3}\PY{p}{,} \PY{l+m+mi}{4}\PY{o}{*}\PY{n}{p\PYZus{}star}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{3}\PY{p}{]}\PY{p}{)}
 \PY{n}{ift} \PY{o}{=} \PY{o}{\PYZhy{}}\PY{n}{np}\PY{o}{.}\PY{n}{linalg}\PY{o}{.}\PY{n}{solve}\PY{p}{(}\PY{n}{H\PYZus{}star}\PY{p}{,} \PY{n}{dgrad\PYZus{}dc}\PY{p}{)}
-\PY{c+c1}{\PYZsh{} envelope theorem: dL*/dc = dL/dc at the optimum = x\PYZca{}4 + y\PYZca{}4}
+\PY{c+c1}{\PYZsh{} envelope theorem: dL*/dc = x\PYZca{}4 + y\PYZca{}4}
 \PY{n}{env} \PY{o}{=} \PY{n}{p\PYZus{}star}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{4} \PY{o}{+} \PY{n}{p\PYZus{}star}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{4}
 
 \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{dp*/dc  finite difference :}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{fd}\PY{p}{)}
-\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{dp*/dc  implicit\PYZhy{}function :}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{ift}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{dp*/dc  implicit function :}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{ift}\PY{p}{)}
 \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{dL*/dc  finite difference : }\PY{l+s+si}{\PYZob{}}\PY{n}{fdL}\PY{l+s+si}{:}\PY{l+s+s2}{.6f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{   envelope theorem: }\PY{l+s+si}{\PYZob{}}\PY{n}{env}\PY{l+s+si}{:}\PY{l+s+s2}{.6f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{relative gap in dp*/dc    :}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{np}\PY{o}{.}\PY{n}{abs}\PY{p}{(}\PY{n}{fd} \PY{o}{\PYZhy{}} \PY{n}{ift}\PY{p}{)}\PY{o}{/}\PY{n}{np}\PY{o}{.}\PY{n}{abs}\PY{p}{(}\PY{n}{ift}\PY{p}{)}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{|dp*/dc|                  : }\PY{l+s+si}{\PYZob{}}\PY{n}{np}\PY{o}{.}\PY{n}{linalg}\PY{o}{.}\PY{n}{norm}\PY{p}{(}\PY{n}{ift}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{penalty gradient 4x\PYZca{}3, 4y\PYZca{}3 : }\PY{l+s+si}{\PYZob{}}\PY{n}{dgrad\PYZus{}dc}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{   ratio |x|\PYZca{}3/|y|\PYZca{}3 = }\PY{l+s+si}{\PYZob{}}\PY{n+nb}{abs}\PY{p}{(}\PY{n}{p\PYZus{}star}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{o}{/}\PY{n}{p\PYZus{}star}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{p}{)}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{3}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{response ratio |dx*/dc| / |dy*/dc| = }\PY{l+s+si}{\PYZob{}}\PY{n+nb}{abs}\PY{p}{(}\PY{n}{ift}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{o}{/}\PY{n}{ift}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
 \end{Verbatim}
 \end{tcolorbox}
 
@@ -773,8 +743,13 @@ and re-optimise from the same start with the same tolerance.
   0.02  0.12    1.60525279   -1.19601313   -0.64488381   7.879e-02
 
 dp*/dc  finite difference : [-3.9199915143  1.9692649011]
-dp*/dc  implicit-function : [-3.8671170451  1.9489677144]
+dp*/dc  implicit function : [-3.8671170451  1.9489677144]
 dL*/dc  finite difference : 10.281366   envelope theorem: 10.182031
+relative gap in dp*/dc    : [0.0136728391 0.0104143268]
+|dp*/dc|                  : 4.330
+penalty gradient 4x\^{}3, 4y\^{}3 : [18.8110537682 -7.4780009491]   ratio |x|\^{}3/|y|\^{}3
+= 2.52
+response ratio |dx*/dc| / |dy*/dc| = 1.98
     \end{Verbatim}
 
     \textbf{Interpretation}
@@ -782,62 +757,58 @@ dL*/dc  finite difference : 10.281366   envelope theorem: 10.182031
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Direction:} increasing \(c\) (more regularisation) moves
-  \textbf{both} parameters toward 0: \(x^*\) falls and \(y^*\) rises
-  toward zero. This is the expected shrinkage effect of a penalty on
-  \(x^4+y^4\). \(x\) moves about twice as much as \(y\) because the
-  penalty's gradient is \(4c\,x^3\), and \(|x^*|^3\approx4.7\) is much
-  larger than \(|y^*|^3\approx1.9\).
+  \textbf{Direction:} increasing \(c\) pulls both parameters toward zero
+  (\(x^*\) decreases, \(y^*\) increases toward 0), the expected
+  shrinkage from the \(x^4+y^4\) penalty.
 \item
-  \textbf{Magnitude:} a ±20\% change in \(c\) moves the optimum by about
-  0.08--0.10, a change of about 5\% in \(x^*\). The sensitivity is
-  \textbf{moderate and smooth}: \(|dp^*/dc|\approx4.4\), so to first
-  order \(\Delta p^*\approx 4.4\,|\delta|\).
+  \textbf{Magnitude:} a \(\pm20\%\) change in \(c\) moves the optimum by
+  about \(0.08\) to \(0.10\), roughly \(5\%\) of \(x^*\). To first order
+  \(\Delta p^* \approx \frac{dp^*}{dc}\,\delta\) with
+  \(\left\|\frac{dp^*}{dc}\right\|\approx 4.3\). The sensitivity is
+  moderate and smooth.
 \item
-  \textbf{Linearity check:} the central finite difference agrees with
-  the analytic implicit-function-theorem derivative
-  \(\frac{dp^*}{dc} = -H^{-1}\,\partial_c\nabla L\) to about 1.4\%. The
-  small mismatch, and the fact that \(\delta=-0.02\) moves the point
-  further than \(\delta=+0.02\), reflect mild nonlinearity: the
-  penalty's effect weakens as the parameters shrink.
+  \textbf{Why \(x\) moves about twice as much as \(y\):}
+  \(\frac{dp^*}{dc} = -H^{-1}\,(4x^{*3},\,4y^{*3})^{\mathsf T}\). The
+  penalty gradient on \(x\) is about \(2.5\) times that on \(y\);
+  \(H^{-1}\) and its off-diagonal coupling reduce this to a response
+  ratio of about \(2\).
 \item
-  \textbf{Why it is not more sensitive:} \(\frac{dp^*}{dc}\) contains
-  \(H^{-1}\). Here \(H\) is well conditioned (eigenvalues 4.6 and 6.6),
-  so it damps the perturbation. A nearly singular Hessian (a flat
-  valley) would amplify small changes in \(c\) into large moves of the
-  optimum.
+  \textbf{Check:} the central finite difference and the
+  implicit-function derivative agree to about \(1\) to \(1.4\%\). The
+  asymmetry between \(\delta=-0.02\) (shift \(0.097\)) and
+  \(\delta=+0.02\) (shift \(0.079\)) is second-order curvature, because
+  the penalty gradient is cubic and weakens as the parameters shrink.
 \item
-  The optimal loss \textbf{increases} with \(c\) at rate
-  \(x^{*4}+y^{*4}\), as the envelope theorem predicts: a heavier penalty
-  can never lower the minimum loss.
+  \textbf{Damping:} \(H\) is well conditioned (eigenvalues \(4.6\),
+  \(6.6\)), so \(H^{-1}\) limits the response. A near-singular Hessian
+  would amplify small changes in \(c\).
+\item
+  \textbf{Optimal loss:} \(dL^*/dc = x^{*4}+y^{*4} > 0\) (envelope
+  theorem), matching the finite difference. A larger penalty cannot
+  lower the minimum loss.
 \end{itemize}
 
-    \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
-
-\section{Task 02: Initial-value
+    \section{Task 02: Initial-value
 problem}\label{task-02-initial-value-problem}
 
 \[\frac{dC}{dt} = 4e^{-0.3t} - 0.5\,C,\qquad C(0)=1,\qquad 0\le t\le 12.\]
 
-\subsection{2.1 Analytic solution (integrating
-factor)}\label{analytic-solution-integrating-factor}
+    \subsection{1. Analytic solution}\label{analytic-solution}
 
-The equation is linear and first order: \(C' + 0.5C = 4e^{-0.3t}\). The
-integrating factor is \(\mu(t) = e^{\int 0.5\,dt} = e^{0.5t}\):
+    The equation is linear: \(C' + 0.5\,C = 4e^{-0.3t}\). Integrating factor
+\(\mu(t) = e^{0.5t}\):
 
-\[\frac{d}{dt}\left(C e^{0.5t}\right) = 4e^{0.2t}
-\;\Rightarrow\; C e^{0.5t} = 20e^{0.2t} + K
-\;\Rightarrow\; C(t) = 20e^{-0.3t} + Ke^{-0.5t}.\]
+\[\frac{d}{dt}\!\left(Ce^{0.5t}\right) = 4e^{0.2t} \;\Rightarrow\; Ce^{0.5t} = 20e^{0.2t} + K \;\Rightarrow\; C(t) = 20e^{-0.3t} + Ke^{-0.5t}.\]
 
-\(C(0)=1 \Rightarrow 20 + K = 1 \Rightarrow K=-19\):
+\(C(0)=1 \Rightarrow K=-19\):
 
 \[\boxed{C(t) = 20e^{-0.3t} - 19e^{-0.5t}}\]
 
-\textbf{Verification with SymPy:} substitute into the ODE and the
-initial condition, and compare against \texttt{dsolve}.
+The peak is where \(C'=0\): \(6e^{-0.3t} = 9.5e^{-0.5t}\), so
+\(t_{\max} = 5\ln(9.5/6)\approx 2.30\).
 
     \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{35}{\boxspacing}
+\prompt{In}{incolor}{9}{\boxspacing}
 \begin{Verbatim}[commandchars=\\\{\}]
 \PY{n}{t} \PY{o}{=} \PY{n}{sp}\PY{o}{.}\PY{n}{symbols}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{t}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{real}\PY{o}{=}\PY{k+kc}{True}\PY{p}{,} \PY{n}{nonnegative}\PY{o}{=}\PY{k+kc}{True}\PY{p}{)}
 \PY{n}{C\PYZus{}exact} \PY{o}{=} \PY{l+m+mi}{20}\PY{o}{*}\PY{n}{sp}\PY{o}{.}\PY{n}{exp}\PY{p}{(}\PY{o}{\PYZhy{}}\PY{n}{sp}\PY{o}{.}\PY{n}{Rational}\PY{p}{(}\PY{l+m+mi}{3}\PY{p}{,} \PY{l+m+mi}{10}\PY{p}{)}\PY{o}{*}\PY{n}{t}\PY{p}{)} \PY{o}{\PYZhy{}} \PY{l+m+mi}{19}\PY{o}{*}\PY{n}{sp}\PY{o}{.}\PY{n}{exp}\PY{p}{(}\PY{o}{\PYZhy{}}\PY{n}{t}\PY{o}{/}\PY{l+m+mi}{2}\PY{p}{)}
@@ -853,7 +824,7 @@ initial condition, and compare against \texttt{dsolve}.
 \PY{n}{sol} \PY{o}{=} \PY{n}{sp}\PY{o}{.}\PY{n}{dsolve}\PY{p}{(}\PY{n}{sp}\PY{o}{.}\PY{n}{Eq}\PY{p}{(}\PY{n}{Cf}\PY{p}{(}\PY{n}{t}\PY{p}{)}\PY{o}{.}\PY{n}{diff}\PY{p}{(}\PY{n}{t}\PY{p}{)}\PY{p}{,} \PY{n}{rhs}\PY{p}{(}\PY{n}{Cf}\PY{p}{(}\PY{n}{t}\PY{p}{)}\PY{p}{)}\PY{p}{)}\PY{p}{,} \PY{n}{Cf}\PY{p}{(}\PY{n}{t}\PY{p}{)}\PY{p}{,} \PY{n}{ics}\PY{o}{=}\PY{p}{\PYZob{}}\PY{n}{Cf}\PY{p}{(}\PY{l+m+mi}{0}\PY{p}{)}\PY{p}{:} \PY{l+m+mi}{1}\PY{p}{\PYZcb{}}\PY{p}{)}
 \PY{n}{display}\PY{p}{(}\PY{n}{sol}\PY{p}{)}
 \PY{k}{assert} \PY{n}{sp}\PY{o}{.}\PY{n}{simplify}\PY{p}{(}\PY{n}{sol}\PY{o}{.}\PY{n}{rhs} \PY{o}{\PYZhy{}} \PY{n}{C\PYZus{}exact}\PY{p}{)} \PY{o}{==} \PY{l+m+mi}{0}
-\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{dsolve agrees with the hand\PYZhy{}derived solution.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{dsolve agrees with the derived solution.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
 \end{Verbatim}
 \end{tcolorbox}
 
@@ -866,39 +837,27 @@ Initial value C(0)                       = 1
 
     
     \begin{Verbatim}[commandchars=\\\{\}]
-dsolve agrees with the hand-derived solution.
+dsolve agrees with the derived solution.
     \end{Verbatim}
 
-    \textbf{Behaviour:} the solution is a difference of two decaying
-exponentials. Its derivative is zero where
-\(6e^{-0.3t} = 9.5e^{-0.5t}\), i.e.~at
-\(t_{\max} = 5\ln(9.5/6) \approx 2.30\). So \(C\) rises from 1 to a peak
-and then decays; at large \(t\) the slower \(e^{-0.3t}\) term dominates.
+    \subsection{\texorpdfstring{2. Numerical solution with
+\texttt{solve\_ivp}}{2. Numerical solution with solve\_ivp}}\label{numerical-solution-with-solve_ivp}
 
-    \subsection{\texorpdfstring{2.2 Numerical solution with
-\texttt{solve\_ivp}}{2.2 Numerical solution with solve\_ivp}}\label{numerical-solution-with-solve_ivp}
-
-\begin{itemize}
+    \begin{itemize}
 \tightlist
 \item
-  \textbf{Method:} \texttt{DOP853}, an explicit Runge--Kutta method of
-  order 8 with adaptive step size. The problem is not stiff (the decay
-  rates 0.3 and 0.5 are similar), so an explicit high-order method is
-  the right choice.
+  \textbf{Method:} \texttt{DOP853} (explicit Runge-Kutta, order 8,
+  adaptive step). The Jacobian is the scalar \(-0.5\), so the problem is
+  not stiff on \([0,12]\) and an explicit method is appropriate.
 \item
   \textbf{Tolerances:} \texttt{rtol\ =\ 1e-10}, \texttt{atol\ =\ 1e-12}.
-  The solver controls the local error per step to about
-  \texttt{atol\ +\ rtol·\textbar{}C\textbar{}}. With
-  \(C = O(1\text{–}10)\), this targets about \(10^{-10}\) accuracy, far
-  below anything visible on a plot.
 \item
-  \textbf{Comparison grid:} \texttt{t\_eval} = 241 equally spaced points
-  on \([0,12]\) (spacing 0.05). The solver returns values there by dense
-  interpolation, without forcing tiny steps.
+  \textbf{Comparison grid:} 241 equally spaced points on \([0,12]\)
+  (spacing \(0.05\)), obtained through \texttt{t\_eval}.
 \end{itemize}
 
     \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{36}{\boxspacing}
+\prompt{In}{incolor}{10}{\boxspacing}
 \begin{Verbatim}[commandchars=\\\{\}]
 \PY{k}{def}\PY{+w}{ }\PY{n+nf}{C\PYZus{}np}\PY{p}{(}\PY{n}{tt}\PY{p}{)}\PY{p}{:}
     \PY{k}{return} \PY{l+m+mi}{20}\PY{o}{*}\PY{n}{np}\PY{o}{.}\PY{n}{exp}\PY{p}{(}\PY{o}{\PYZhy{}}\PY{l+m+mf}{0.3}\PY{o}{*}\PY{n}{tt}\PY{p}{)} \PY{o}{\PYZhy{}} \PY{l+m+mi}{19}\PY{o}{*}\PY{n}{np}\PY{o}{.}\PY{n}{exp}\PY{p}{(}\PY{o}{\PYZhy{}}\PY{l+m+mf}{0.5}\PY{o}{*}\PY{n}{tt}\PY{p}{)}
@@ -913,27 +872,28 @@ and then decays; at large \(t\) the slower \(e^{-0.3t}\) term dominates.
 
 \PY{n}{C\PYZus{}ana} \PY{o}{=} \PY{n}{C\PYZus{}np}\PY{p}{(}\PY{n}{t\PYZus{}eval}\PY{p}{)}
 \PY{n}{abs\PYZus{}err} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{abs}\PY{p}{(}\PY{n}{sol\PYZus{}num}\PY{o}{.}\PY{n}{y}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]} \PY{o}{\PYZhy{}} \PY{n}{C\PYZus{}ana}\PY{p}{)}
+
 \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{status: }\PY{l+s+si}{\PYZob{}}\PY{n}{sol\PYZus{}num}\PY{o}{.}\PY{n}{message}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{   RHS evaluations: }\PY{l+s+si}{\PYZob{}}\PY{n}{sol\PYZus{}num}\PY{o}{.}\PY{n}{nfev}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
-\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{rtol = }\PY{l+s+si}{\PYZob{}}\PY{n}{RTOL}\PY{l+s+si}{:}\PY{l+s+s2}{g}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{, atol = }\PY{l+s+si}{\PYZob{}}\PY{n}{ATOL}\PY{l+s+si}{:}\PY{l+s+s2}{g}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
-\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{max |C\PYZus{}num \PYZhy{} C\PYZus{}exact| over 241 points = }\PY{l+s+si}{\PYZob{}}\PY{n}{abs\PYZus{}err}\PY{o}{.}\PY{n}{max}\PY{p}{(}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.3e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{  (at t = }\PY{l+s+si}{\PYZob{}}\PY{n}{t\PYZus{}eval}\PY{p}{[}\PY{n}{abs\PYZus{}err}\PY{o}{.}\PY{n}{argmax}\PY{p}{(}\PY{p}{)}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
-\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{peak: t\PYZus{}max = }\PY{l+s+si}{\PYZob{}}\PY{l+m+mi}{5}\PY{o}{*}\PY{n}{np}\PY{o}{.}\PY{n}{log}\PY{p}{(}\PY{l+m+mf}{9.5}\PY{o}{/}\PY{l+m+mi}{6}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{,  C(t\PYZus{}max) = }\PY{l+s+si}{\PYZob{}}\PY{n}{C\PYZus{}np}\PY{p}{(}\PY{l+m+mi}{5}\PY{o}{*}\PY{n}{np}\PY{o}{.}\PY{n}{log}\PY{p}{(}\PY{l+m+mf}{9.5}\PY{o}{/}\PY{l+m+mi}{6}\PY{p}{)}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.6f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{rtol = }\PY{l+s+si}{\PYZob{}}\PY{n}{RTOL}\PY{l+s+si}{:}\PY{l+s+s2}{g}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{, atol = }\PY{l+s+si}{\PYZob{}}\PY{n}{ATOL}\PY{l+s+si}{:}\PY{l+s+s2}{g}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{, points = }\PY{l+s+si}{\PYZob{}}\PY{n+nb}{len}\PY{p}{(}\PY{n}{t\PYZus{}eval}\PY{p}{)}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{max |C\PYZus{}num \PYZhy{} C\PYZus{}exact| = }\PY{l+s+si}{\PYZob{}}\PY{n}{abs\PYZus{}err}\PY{o}{.}\PY{n}{max}\PY{p}{(}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.3e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{  (at t = }\PY{l+s+si}{\PYZob{}}\PY{n}{t\PYZus{}eval}\PY{p}{[}\PY{n}{abs\PYZus{}err}\PY{o}{.}\PY{n}{argmax}\PY{p}{(}\PY{p}{)}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{tm} \PY{o}{=} \PY{l+m+mi}{5}\PY{o}{*}\PY{n}{np}\PY{o}{.}\PY{n}{log}\PY{p}{(}\PY{l+m+mf}{9.5}\PY{o}{/}\PY{l+m+mi}{6}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{peak: t\PYZus{}max = }\PY{l+s+si}{\PYZob{}}\PY{n}{tm}\PY{l+s+si}{:}\PY{l+s+s2}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{, C(t\PYZus{}max) = }\PY{l+s+si}{\PYZob{}}\PY{n}{C\PYZus{}np}\PY{p}{(}\PY{n}{tm}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.6f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
 \end{Verbatim}
 \end{tcolorbox}
 
     \begin{Verbatim}[commandchars=\\\{\}]
 status: The solver successfully reached the end of the integration interval.
 RHS evaluations: 359
-rtol = 1e-10, atol = 1e-12
-max |C\_num - C\_exact| over 241 points = 1.426e-10  (at t = 1.65)
-peak: t\_max = 2.2977,  C(t\_max) = 4.015424
+rtol = 1e-10, atol = 1e-12, points = 241
+max |C\_num - C\_exact| = 1.426e-10  (at t = 1.65)
+peak: t\_max = 2.2977, C(t\_max) = 4.015424
     \end{Verbatim}
 
-    \textbf{Tolerance study.} This checks that the error really is
-controlled by the tolerances I chose, which is a useful thing to be able
-to defend in the viva.
+    Effect of tolerance and method on the maximum error (with
+\texttt{atol\ =\ 1e-2\ *\ rtol}):
 
     \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{37}{\boxspacing}
+\prompt{In}{incolor}{11}{\boxspacing}
 \begin{Verbatim}[commandchars=\\\{\}]
 \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{rtol}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}8}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{atol}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}8}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{method}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}7}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{nfev}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}6}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{max abs err}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}12}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
 \PY{k}{for} \PY{n}{meth} \PY{o+ow}{in} \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{RK45}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{DOP853}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{p}{:}
@@ -955,30 +915,29 @@ to defend in the viva.
    1e-10    1e-12  DOP853    359    1.426e-10
     \end{Verbatim}
 
-    As the tolerances tighten, the maximum error falls roughly in step with
-them, so the solver is doing what it claims. DOP853 reaches a given
-accuracy with far fewer function evaluations than RK45 because of its
-higher order.
+    The maximum error falls with the tolerance, as expected. DOP853 is more
+accurate than RK45 at every tolerance, but its saving in function
+evaluations appears only at tight tolerances (359 against 782
+evaluations at \texttt{rtol=1e-10}); at \texttt{rtol=1e-4} it uses
+slightly more.
 
-    \subsection{2.3 Plots: solutions and absolute
-error}\label{plots-solutions-and-absolute-error}
+    \subsection{3. Plots}\label{plots}
 
     \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{38}{\boxspacing}
+\prompt{In}{incolor}{12}{\boxspacing}
 \begin{Verbatim}[commandchars=\\\{\}]
 \PY{n}{fig}\PY{p}{,} \PY{p}{(}\PY{n}{ax1}\PY{p}{,} \PY{n}{ax2}\PY{p}{)} \PY{o}{=} \PY{n}{plt}\PY{o}{.}\PY{n}{subplots}\PY{p}{(}\PY{l+m+mi}{1}\PY{p}{,} \PY{l+m+mi}{2}\PY{p}{,} \PY{n}{figsize}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{13}\PY{p}{,} \PY{l+m+mf}{4.6}\PY{p}{)}\PY{p}{)}
 
 \PY{n}{t\PYZus{}fine} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{linspace}\PY{p}{(}\PY{l+m+mi}{0}\PY{p}{,} \PY{l+m+mi}{12}\PY{p}{,} \PY{l+m+mi}{1000}\PY{p}{)}
 \PY{n}{ax1}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{t\PYZus{}fine}\PY{p}{,} \PY{n}{C\PYZus{}np}\PY{p}{(}\PY{n}{t\PYZus{}fine}\PY{p}{)}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{b\PYZhy{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mf}{2.5}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+sa}{r}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Analytic \PYZdl{}20e\PYZca{}}\PY{l+s+s1}{\PYZob{}}\PY{l+s+s1}{\PYZhy{}0.3t\PYZcb{}\PYZhy{}19e\PYZca{}}\PY{l+s+s1}{\PYZob{}}\PY{l+s+s1}{\PYZhy{}0.5t\PYZcb{}\PYZdl{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
 \PY{n}{ax1}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{t\PYZus{}eval}\PY{p}{[}\PY{p}{:}\PY{p}{:}\PY{l+m+mi}{6}\PY{p}{]}\PY{p}{,} \PY{n}{sol\PYZus{}num}\PY{o}{.}\PY{n}{y}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{p}{[}\PY{p}{:}\PY{p}{:}\PY{l+m+mi}{6}\PY{p}{]}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{ro}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{ms}\PY{o}{=}\PY{l+m+mi}{4}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{solve\PYZus{}ivp (DOP853), every 6th point}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
-\PY{n}{tm} \PY{o}{=} \PY{l+m+mi}{5}\PY{o}{*}\PY{n}{np}\PY{o}{.}\PY{n}{log}\PY{p}{(}\PY{l+m+mf}{9.5}\PY{o}{/}\PY{l+m+mi}{6}\PY{p}{)}
 \PY{n}{ax1}\PY{o}{.}\PY{n}{axvline}\PY{p}{(}\PY{n}{tm}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{gray}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{ls}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{:}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mi}{1}\PY{p}{)}
-\PY{n}{ax1}\PY{o}{.}\PY{n}{annotate}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{peak t≈}\PY{l+s+si}{\PYZob{}}\PY{n}{tm}\PY{l+s+si}{:}\PY{l+s+s1}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{, C≈}\PY{l+s+si}{\PYZob{}}\PY{n}{C\PYZus{}np}\PY{p}{(}\PY{n}{tm}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s1}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{p}{(}\PY{n}{tm}\PY{p}{,} \PY{n}{C\PYZus{}np}\PY{p}{(}\PY{n}{tm}\PY{p}{)}\PY{p}{)}\PY{p}{,} \PY{p}{(}\PY{n}{tm}\PY{o}{+}\PY{l+m+mf}{2.0}\PY{p}{,} \PY{n}{C\PYZus{}np}\PY{p}{(}\PY{n}{tm}\PY{p}{)}\PY{o}{\PYZhy{}}\PY{l+m+mf}{0.4}\PY{p}{)}\PY{p}{,}
+\PY{n}{ax1}\PY{o}{.}\PY{n}{annotate}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{peak: t = }\PY{l+s+si}{\PYZob{}}\PY{n}{tm}\PY{l+s+si}{:}\PY{l+s+s1}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{, C = }\PY{l+s+si}{\PYZob{}}\PY{n}{C\PYZus{}np}\PY{p}{(}\PY{n}{tm}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s1}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{p}{(}\PY{n}{tm}\PY{p}{,} \PY{n}{C\PYZus{}np}\PY{p}{(}\PY{n}{tm}\PY{p}{)}\PY{p}{)}\PY{p}{,} \PY{p}{(}\PY{n}{tm}\PY{o}{+}\PY{l+m+mf}{2.0}\PY{p}{,} \PY{n}{C\PYZus{}np}\PY{p}{(}\PY{n}{tm}\PY{p}{)}\PY{o}{\PYZhy{}}\PY{l+m+mf}{0.4}\PY{p}{)}\PY{p}{,}
              \PY{n}{arrowprops}\PY{o}{=}\PY{n+nb}{dict}\PY{p}{(}\PY{n}{arrowstyle}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZhy{}\PYZgt{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{p}{)}
 \PY{n}{ax1}\PY{o}{.}\PY{n}{set\PYZus{}xlabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{time \PYZdl{}t\PYZdl{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{p}{;} \PY{n}{ax1}\PY{o}{.}\PY{n}{set\PYZus{}ylabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{concentration \PYZdl{}C(t)\PYZdl{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
 \PY{n}{ax1}\PY{o}{.}\PY{n}{set\PYZus{}title}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Analytic vs numerical solution}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{p}{;} \PY{n}{ax1}\PY{o}{.}\PY{n}{legend}\PY{p}{(}\PY{p}{)}
 
-\PY{n}{ax2}\PY{o}{.}\PY{n}{semilogy}\PY{p}{(}\PY{n}{t\PYZus{}eval}\PY{p}{,} \PY{n}{np}\PY{o}{.}\PY{n}{maximum}\PY{p}{(}\PY{n}{abs\PYZus{}err}\PY{p}{,} \PY{l+m+mf}{1e\PYZhy{}18}\PY{p}{)}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{k.\PYZhy{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{ms}\PY{o}{=}\PY{l+m+mi}{3}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mf}{0.8}\PY{p}{)}
+\PY{n}{ax2}\PY{o}{.}\PY{n}{semilogy}\PY{p}{(}\PY{n}{t\PYZus{}eval}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{:}\PY{p}{]}\PY{p}{,} \PY{n}{abs\PYZus{}err}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{:}\PY{p}{]}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{k.\PYZhy{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{ms}\PY{o}{=}\PY{l+m+mi}{3}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mf}{0.8}\PY{p}{)}   \PY{c+c1}{\PYZsh{} error at t=0 is exactly 0}
 \PY{n}{ax2}\PY{o}{.}\PY{n}{axhline}\PY{p}{(}\PY{n}{abs\PYZus{}err}\PY{o}{.}\PY{n}{max}\PY{p}{(}\PY{p}{)}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{r}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{ls}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZhy{}\PYZhy{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+sa}{f}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{max = }\PY{l+s+si}{\PYZob{}}\PY{n}{abs\PYZus{}err}\PY{o}{.}\PY{n}{max}\PY{p}{(}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s1}{.2e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
 \PY{n}{ax2}\PY{o}{.}\PY{n}{set\PYZus{}xlabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{time \PYZdl{}t\PYZdl{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{p}{;} \PY{n}{ax2}\PY{o}{.}\PY{n}{set\PYZus{}ylabel}\PY{p}{(}\PY{l+s+sa}{r}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZdl{}|C\PYZus{}}\PY{l+s+si}{\PYZob{}num\PYZcb{}}\PY{l+s+s1}{(t) \PYZhy{} C(t)|\PYZdl{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
 \PY{n}{ax2}\PY{o}{.}\PY{n}{set\PYZus{}title}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Absolute error (rtol=}\PY{l+s+si}{\PYZob{}}\PY{n}{RTOL}\PY{l+s+si}{:}\PY{l+s+s1}{g}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{, atol=}\PY{l+s+si}{\PYZob{}}\PY{n}{ATOL}\PY{l+s+si}{:}\PY{l+s+s1}{g}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{)}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{p}{;} \PY{n}{ax2}\PY{o}{.}\PY{n}{legend}\PY{p}{(}\PY{p}{)}
@@ -987,74 +946,77 @@ error}\label{plots-solutions-and-absolute-error}
 \end{tcolorbox}
 
     \begin{center}
-    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{CM2607_Part01_files/CM2607_Part01_34_0.png}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{258872_files/258872_35_0.png}
     \end{center}
     { \hspace*{\fill} \\}
     
-    The two curves cannot be told apart. The error stays at or below about
-\(1.4\times10^{-10}\) throughout, consistent with the tolerances. It is
-largest during the early rise, where the solution changes fastest. The
-error plot uses a log scale because on a linear scale it would just look
-like zero.
+    The curves are indistinguishable. The absolute error stays below
+\(1.5\times10^{-10}\) over the whole interval, consistent with the
+chosen tolerances. The error at \(t=0\) is exactly zero (initial
+condition) and is omitted from the log-scale plot.
 
-    \subsection{\texorpdfstring{2.4 The integral
-\(A = \int_0^{12} C(t)\,dt\)}{2.4 The integral A = \textbackslash int\_0\^{}\{12\} C(t)\textbackslash,dt}}\label{the-integral-a-int_012-ctdt}
+    \subsection{\texorpdfstring{4. The integral
+\(A=\int_0^{12} C(t)\,dt\)}{4. The integral A=\textbackslash int\_0\^{}\{12\} C(t)\textbackslash,dt}}\label{the-integral-aint_012-ctdt}
 
-Analytically:
-\[A = \int_0^{12}\left(20e^{-0.3t} - 19e^{-0.5t}\right)dt = \frac{200}{3}\left(1-e^{-3.6}\right) - 38\left(1-e^{-6}\right).\]
+    \[A = \int_0^{12}\left(20e^{-0.3t} - 19e^{-0.5t}\right)dt = \frac{200}{3}\left(1-e^{-3.6}\right) - 38\left(1-e^{-6}\right).\]
 
     \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{39}{\boxspacing}
+\prompt{In}{incolor}{13}{\boxspacing}
 \begin{Verbatim}[commandchars=\\\{\}]
 \PY{n}{A\PYZus{}exact} \PY{o}{=} \PY{n}{sp}\PY{o}{.}\PY{n}{integrate}\PY{p}{(}\PY{n}{C\PYZus{}exact}\PY{p}{,} \PY{p}{(}\PY{n}{t}\PY{p}{,} \PY{l+m+mi}{0}\PY{p}{,} \PY{l+m+mi}{12}\PY{p}{)}\PY{p}{)}
 \PY{n}{display}\PY{p}{(}\PY{n}{Math}\PY{p}{(}\PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{A = }\PY{l+s+s2}{\PYZdq{}} \PY{o}{+} \PY{n}{sp}\PY{o}{.}\PY{n}{latex}\PY{p}{(}\PY{n}{sp}\PY{o}{.}\PY{n}{simplify}\PY{p}{(}\PY{n}{A\PYZus{}exact}\PY{p}{)}\PY{p}{)} \PY{o}{+} \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{ }\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{approx }\PY{l+s+s2}{\PYZdq{}} \PY{o}{+} \PY{n}{sp}\PY{o}{.}\PY{n}{latex}\PY{p}{(}\PY{n}{sp}\PY{o}{.}\PY{n}{N}\PY{p}{(}\PY{n}{A\PYZus{}exact}\PY{p}{,} \PY{l+m+mi}{15}\PY{p}{)}\PY{p}{)}\PY{p}{)}\PY{p}{)}
+
+\PY{n}{A\PYZus{}analytic} \PY{o}{=} \PY{n}{sp}\PY{o}{.}\PY{n}{N}\PY{p}{(}\PY{n}{A\PYZus{}exact}\PY{p}{,} \PY{l+m+mi}{30}\PY{p}{)}                    \PY{c+c1}{\PYZsh{} high\PYZhy{}precision value of the closed form}
+\PY{n}{A\PYZus{}quad}\PY{p}{,} \PY{n}{quad\PYZus{}err\PYZus{}est} \PY{o}{=} \PY{n}{quad}\PY{p}{(}\PY{n}{C\PYZus{}np}\PY{p}{,} \PY{l+m+mi}{0}\PY{p}{,} \PY{l+m+mi}{12}\PY{p}{,} \PY{n}{epsabs}\PY{o}{=}\PY{l+m+mf}{1e\PYZhy{}13}\PY{p}{,} \PY{n}{epsrel}\PY{o}{=}\PY{l+m+mf}{1e\PYZhy{}13}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{A analytic (SymPy, 30 digits) = }\PY{l+s+si}{\PYZob{}}\PY{n}{A\PYZus{}analytic}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{A quad                        = }\PY{l+s+si}{\PYZob{}}\PY{n}{A\PYZus{}quad}\PY{l+s+si}{:}\PY{l+s+s2}{.15f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{   (quad error estimate }\PY{l+s+si}{\PYZob{}}\PY{n}{quad\PYZus{}err\PYZus{}est}\PY{l+s+si}{:}\PY{l+s+s2}{.1e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{absolute difference           = }\PY{l+s+si}{\PYZob{}}\PY{n+nb}{abs}\PY{p}{(}\PY{n}{sp}\PY{o}{.}\PY{n}{Float}\PY{p}{(}\PY{n}{A\PYZus{}quad}\PY{p}{,}\PY{+w}{ }\PY{l+m+mi}{30}\PY{p}{)}\PY{+w}{ }\PY{o}{\PYZhy{}}\PY{+w}{ }\PY{n}{A\PYZus{}analytic}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.3e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
 \end{Verbatim}
 \end{tcolorbox}
 
     $\displaystyle A = - \frac{200}{3 e^{\frac{18}{5}}} + \frac{38}{e^{6}} + \frac{86}{3} \approx 26.9392777528938$
 
     
-    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{40}{\boxspacing}
-\begin{Verbatim}[commandchars=\\\{\}]
-\PY{n}{A\PYZus{}analytic} \PY{o}{=} \PY{l+m+mi}{200}\PY{o}{/}\PY{l+m+mi}{3}\PY{o}{*}\PY{p}{(}\PY{l+m+mi}{1} \PY{o}{\PYZhy{}} \PY{n}{np}\PY{o}{.}\PY{n}{exp}\PY{p}{(}\PY{o}{\PYZhy{}}\PY{l+m+mf}{3.6}\PY{p}{)}\PY{p}{)} \PY{o}{\PYZhy{}} \PY{l+m+mi}{38}\PY{o}{*}\PY{p}{(}\PY{l+m+mi}{1} \PY{o}{\PYZhy{}} \PY{n}{np}\PY{o}{.}\PY{n}{exp}\PY{p}{(}\PY{o}{\PYZhy{}}\PY{l+m+mi}{6}\PY{p}{)}\PY{p}{)}       \PY{c+c1}{\PYZsh{} closed form above}
-\PY{n}{A\PYZus{}quad}\PY{p}{,} \PY{n}{quad\PYZus{}err\PYZus{}est} \PY{o}{=} \PY{n}{quad}\PY{p}{(}\PY{n}{C\PYZus{}np}\PY{p}{,} \PY{l+m+mi}{0}\PY{p}{,} \PY{l+m+mi}{12}\PY{p}{,} \PY{n}{epsabs}\PY{o}{=}\PY{l+m+mf}{1e\PYZhy{}13}\PY{p}{,} \PY{n}{epsrel}\PY{o}{=}\PY{l+m+mf}{1e\PYZhy{}13}\PY{p}{)}
+    \begin{Verbatim}[commandchars=\\\{\}]
+A analytic (SymPy, 30 digits) = 26.9392777528938175666381788667
+A quad                        = 26.939277752893815   (quad error estimate
+3.0e-13)
+absolute difference           = 2.135e-15
+    \end{Verbatim}
 
-\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{A analytic          = }\PY{l+s+si}{\PYZob{}}\PY{n}{A\PYZus{}analytic}\PY{l+s+si}{:}\PY{l+s+s2}{.15f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
-\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{A quad              = }\PY{l+s+si}{\PYZob{}}\PY{n}{A\PYZus{}quad}\PY{l+s+si}{:}\PY{l+s+s2}{.15f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{   (quad}\PY{l+s+s2}{\PYZsq{}}\PY{l+s+s2}{s own error estimate }\PY{l+s+si}{\PYZob{}}\PY{n}{quad\PYZus{}err\PYZus{}est}\PY{l+s+si}{:}\PY{l+s+s2}{.1e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
-\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{absolute difference = }\PY{l+s+si}{\PYZob{}}\PY{n+nb}{abs}\PY{p}{(}\PY{n}{A\PYZus{}quad}\PY{+w}{ }\PY{o}{\PYZhy{}}\PY{+w}{ }\PY{n}{A\PYZus{}analytic}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.3e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
-\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{time\PYZhy{}averaged concentration A/12 = }\PY{l+s+si}{\PYZob{}}\PY{n}{A\PYZus{}analytic}\PY{o}{/}\PY{l+m+mi}{12}\PY{l+s+si}{:}\PY{l+s+s2}{.6f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \textbf{Interpretation.} \(A \approx 26.94\) (concentration \(\times\)
+time) is the area under the concentration curve: the cumulative exposure
+of the chamber over the 12 time units (the same quantity as AUC in
+pharmacokinetics). The time-averaged concentration is
+\(A/12 \approx 2.24\).
+
+In the model, \(0.5\,C\) is the removal rate, so \(0.5A\) is the total
+amount removed over \([0,12]\). The mass balance below confirms this.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{14}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{A\PYZus{}val} \PY{o}{=} \PY{n+nb}{float}\PY{p}{(}\PY{n}{A\PYZus{}exact}\PY{p}{)}
+\PY{n}{supplied} \PY{o}{=} \PY{n+nb}{float}\PY{p}{(}\PY{n}{sp}\PY{o}{.}\PY{n}{integrate}\PY{p}{(}\PY{l+m+mi}{4}\PY{o}{*}\PY{n}{sp}\PY{o}{.}\PY{n}{exp}\PY{p}{(}\PY{o}{\PYZhy{}}\PY{n}{sp}\PY{o}{.}\PY{n}{Rational}\PY{p}{(}\PY{l+m+mi}{3}\PY{p}{,} \PY{l+m+mi}{10}\PY{p}{)}\PY{o}{*}\PY{n}{t}\PY{p}{)}\PY{p}{,} \PY{p}{(}\PY{n}{t}\PY{p}{,} \PY{l+m+mi}{0}\PY{p}{,} \PY{l+m+mi}{12}\PY{p}{)}\PY{p}{)}\PY{p}{)}   \PY{c+c1}{\PYZsh{} integral of the source term}
+\PY{n}{removed}  \PY{o}{=} \PY{l+m+mf}{0.5}\PY{o}{*}\PY{n}{A\PYZus{}val}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{time\PYZhy{}averaged concentration A/12 = }\PY{l+s+si}{\PYZob{}}\PY{n}{A\PYZus{}val}\PY{o}{/}\PY{l+m+mi}{12}\PY{l+s+si}{:}\PY{l+s+s2}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{source input over [0,12]         = }\PY{l+s+si}{\PYZob{}}\PY{n}{supplied}\PY{l+s+si}{:}\PY{l+s+s2}{.6f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{removal 0.5*A                    = }\PY{l+s+si}{\PYZob{}}\PY{n}{removed}\PY{l+s+si}{:}\PY{l+s+s2}{.6f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{C(0) + input \PYZhy{} removal           = }\PY{l+s+si}{\PYZob{}}\PY{l+m+mi}{1}\PY{+w}{ }\PY{o}{+}\PY{+w}{ }\PY{n}{supplied}\PY{+w}{ }\PY{o}{\PYZhy{}}\PY{+w}{ }\PY{n}{removed}\PY{l+s+si}{:}\PY{l+s+s2}{.6f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{C(12) from the formula           = }\PY{l+s+si}{\PYZob{}}\PY{n}{C\PYZus{}np}\PY{p}{(}\PY{l+m+mf}{12.0}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.6f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
 \end{Verbatim}
 \end{tcolorbox}
 
     \begin{Verbatim}[commandchars=\\\{\}]
-A analytic          = 26.939277752893815
-A quad              = 26.939277752893815   (quad's own error estimate 3.0e-13)
-absolute difference = 0.000e+00
-time-averaged concentration A/12 = 2.244940
+time-averaged concentration A/12 = 2.2449
+source input over [0,12]         = 12.969017
+removal 0.5*A                    = 13.469639
+C(0) + input - removal           = 0.499378
+C(12) from the formula           = 0.499378
     \end{Verbatim}
 
-    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{41}{\boxspacing}
-\begin{Verbatim}[commandchars=\\\{\}]
-\PY{k}{assert} \PY{n+nb}{abs}\PY{p}{(}\PY{n+nb}{float}\PY{p}{(}\PY{n}{A\PYZus{}exact}\PY{p}{)} \PY{o}{\PYZhy{}} \PY{n}{A\PYZus{}analytic}\PY{p}{)} \PY{o}{\PYZlt{}} \PY{l+m+mf}{1e\PYZhy{}12}   \PY{c+c1}{\PYZsh{} SymPy value == closed form used above}
-\end{Verbatim}
-\end{tcolorbox}
-
-    \textbf{Interpretation.} \(A \approx 26.94\) (concentration × time
-units) is the \textbf{area under the concentration curve}, i.e.~the
-\textbf{cumulative exposure} of the chamber over the 12-time-unit
-treatment window. This is the same idea as the AUC used in
-pharmacokinetics, and it measures the total ``dose'' delivered rather
-than the level at any one moment. Dividing by the duration gives the
-\textbf{mean concentration} \(\bar C = A/12 \approx 2.25\). The analytic
-and \texttt{quad} values agree to about machine precision, since the
-integrand is smooth and adaptive Gauss--Kronrod quadrature is extremely
-accurate for it.
-
-    \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
-
-\section{\texorpdfstring{Task 03: Fourier series of the sawtooth
+    \section{\texorpdfstring{Task 03: Fourier series of the sawtooth
 \(f(x)=x\) on
 \((-\pi,\pi)\)}{Task 03: Fourier series of the sawtooth f(x)=x on (-\textbackslash pi,\textbackslash pi)}}\label{task-03-fourier-series-of-the-sawtooth-fxx-on--pipi}
 
@@ -1063,32 +1025,26 @@ Convention:
 with \(a_n = \frac1\pi\int_{-\pi}^{\pi} f\cos nx\,dx\) and
 \(b_n = \frac1\pi\int_{-\pi}^{\pi} f\sin nx\,dx\).
 
-\subsection{3.1 Derivation of the
-coefficients}\label{derivation-of-the-coefficients}
+    \subsection{1. Coefficients}\label{coefficients}
 
-\begin{itemize}
+    \begin{itemize}
 \tightlist
 \item
-  \(a_0 = \frac1\pi\int_{-\pi}^{\pi} x\,dx = 0\), because \(x\) is odd
-  on a symmetric interval.
+  \(a_0 = \frac1\pi\int_{-\pi}^{\pi} x\,dx = 0\) (\(x\) is odd).
 \item
-  \(a_n = \frac1\pi\int_{-\pi}^{\pi} x\cos nx\,dx = 0\), because
-  \(x\cos nx\) is odd.
+  \(a_n = \frac1\pi\int_{-\pi}^{\pi} x\cos nx\,dx = 0\) (\(x\cos nx\) is
+  odd).
 \item
-  \(b_n\): the integrand \(x\sin nx\) is even, so
-  \(b_n = \frac2\pi\int_0^{\pi} x\sin nx\,dx\). Integrating by parts
-  with \(u=x\), \(dv=\sin nx\,dx\):
-  \[\int_0^\pi x\sin nx\,dx = \Big[-\frac{x\cos nx}{n}\Big]_0^\pi + \frac1n\int_0^\pi\cos nx\,dx = -\frac{\pi\cos n\pi}{n} + 0 = -\frac{\pi(-1)^n}{n}.\]
-  So
-  \[\boxed{a_0 = 0,\quad a_n = 0,\quad b_n = \frac{2(-1)^{n+1}}{n}}, \qquad f(x) \sim 2\sum_{n=1}^\infty \frac{(-1)^{n+1}}{n}\sin nx.\]
+  \(x\sin nx\) is even, so \(b_n = \frac2\pi\int_0^{\pi} x\sin nx\,dx\).
+  By parts with \(u=x\), \(dv=\sin nx\,dx\):
 \end{itemize}
 
-A sine-only series is expected because the periodic extension of \(f\)
-is odd. The coefficients decay like \(1/n\) because the periodic
-extension \textbf{jumps} by \(2\pi\) at \(x=\pm\pi\).
+\[\int_0^\pi x\sin nx\,dx = \Big[-\frac{x\cos nx}{n}\Big]_0^\pi + \frac1n\int_0^\pi\cos nx\,dx = -\frac{\pi(-1)^n}{n}.\]
+
+\[\boxed{a_0 = 0,\quad a_n = 0,\quad b_n = \frac{2(-1)^{n+1}}{n}}, \qquad f(x) \sim 2\sum_{n=1}^\infty \frac{(-1)^{n+1}}{n}\sin nx.\]
 
     \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{42}{\boxspacing}
+\prompt{In}{incolor}{15}{\boxspacing}
 \begin{Verbatim}[commandchars=\\\{\}]
 \PY{n}{n} \PY{o}{=} \PY{n}{sp}\PY{o}{.}\PY{n}{symbols}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{n}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{integer}\PY{o}{=}\PY{k+kc}{True}\PY{p}{,} \PY{n}{positive}\PY{o}{=}\PY{k+kc}{True}\PY{p}{)}
 \PY{n}{a0\PYZus{}sym} \PY{o}{=} \PY{n}{sp}\PY{o}{.}\PY{n}{integrate}\PY{p}{(}\PY{n}{x}\PY{p}{,} \PY{p}{(}\PY{n}{x}\PY{p}{,} \PY{o}{\PYZhy{}}\PY{n}{sp}\PY{o}{.}\PY{n}{pi}\PY{p}{,} \PY{n}{sp}\PY{o}{.}\PY{n}{pi}\PY{p}{)}\PY{p}{)} \PY{o}{/} \PY{n}{sp}\PY{o}{.}\PY{n}{pi}
@@ -1121,48 +1077,39 @@ extension \textbf{jumps} by \(2\pi\) at \(x=\pm\pi\).
  6            0         -1/3            -1/3  True
     \end{Verbatim}
 
-    \subsection{3.2 NumPy partial sums and grid
-choice}\label{numpy-partial-sums-and-grid-choice}
+    \subsection{2. Partial sums (NumPy) and grid
+choice}\label{partial-sums-numpy-and-grid-choice}
 
-\(S_N(x) = \sum_{n=1}^{N} b_n\sin(nx)\) is evaluated in a fully
-vectorised way as a matrix--vector product
-\(\sin(x\,n^{\mathsf T})\,b\), with no Python loop over \(n\).
+    \(S_N(x) = \sum_{n=1}^{N} b_n\sin(nx)\), evaluated as the matrix-vector
+product \(\sin(x\,n^{\mathsf T})\,b\) with no Python loop over \(n\).
 
-\textbf{Grid choice.} The highest harmonic in \(S_N\) has wavelength
-\(2\pi/N\); for \(N=50\) that is about \(0.126\). The grid has
-\textbf{4001 points} on \([-\pi,\pi]\), a spacing of
-\(h = 2\pi/4000 \approx 1.6\times10^{-3}\). That puts about 80 points in
-each period of the fastest oscillation, so every ripple, including the
-narrow Gibbs spike near \(\pm\pi\), is resolved and nothing is aliased.
-Rule used: at least about 20--50 points per shortest wavelength. The
-near-jump plots in 3.4 (up to \(N=100\)) use their own finer grid.
+\textbf{Grid:} 4001 points on \([-\pi,\pi]\), spacing
+\(h = 2\pi/4000 \approx 1.6\times10^{-3}\). The shortest wavelength
+present for \(N=50\) is \(2\pi/50\approx0.126\), giving about 80 points
+per period. This resolves every oscillation without aliasing.
 
     \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{43}{\boxspacing}
+\prompt{In}{incolor}{16}{\boxspacing}
 \begin{Verbatim}[commandchars=\\\{\}]
 \PY{k}{def}\PY{+w}{ }\PY{n+nf}{fourier\PYZus{}partial\PYZus{}sum}\PY{p}{(}\PY{n}{xv}\PY{p}{,} \PY{n}{N}\PY{p}{)}\PY{p}{:}
-    \PY{c+c1}{\PYZsh{} S\PYZus{}N(x) = sum\PYZus{}\PYZob{}n=1..N\PYZcb{} 2(\PYZhy{}1)\PYZca{}(n+1)/n * sin(n x), vectorised in NumPy}
     \PY{n}{nn} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{arange}\PY{p}{(}\PY{l+m+mi}{1}\PY{p}{,} \PY{n}{N} \PY{o}{+} \PY{l+m+mi}{1}\PY{p}{)}
     \PY{n}{bn} \PY{o}{=} \PY{l+m+mf}{2.0} \PY{o}{*} \PY{p}{(}\PY{o}{\PYZhy{}}\PY{l+m+mf}{1.0}\PY{p}{)}\PY{o}{*}\PY{o}{*}\PY{p}{(}\PY{n}{nn} \PY{o}{+} \PY{l+m+mi}{1}\PY{p}{)} \PY{o}{/} \PY{n}{nn}
     \PY{k}{return} \PY{n}{np}\PY{o}{.}\PY{n}{sin}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{outer}\PY{p}{(}\PY{n}{xv}\PY{p}{,} \PY{n}{nn}\PY{p}{)}\PY{p}{)} \PY{o}{@} \PY{n}{bn}
 
-\PY{k}{def}\PY{+w}{ }\PY{n+nf}{f\PYZus{}saw}\PY{p}{(}\PY{n}{xv}\PY{p}{)}\PY{p}{:}
-    \PY{c+c1}{\PYZsh{} periodic extension of f(x)=x; value at the jump is undefined so leave it out of plots}
-    \PY{k}{return} \PY{p}{(}\PY{n}{xv} \PY{o}{+} \PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{p}{)} \PY{o}{\PYZpc{}} \PY{p}{(}\PY{l+m+mi}{2}\PY{o}{*}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{p}{)} \PY{o}{\PYZhy{}} \PY{n}{np}\PY{o}{.}\PY{n}{pi}
-
 \PY{n}{x\PYZus{}grid} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{linspace}\PY{p}{(}\PY{o}{\PYZhy{}}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{p}{,} \PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{p}{,} \PY{l+m+mi}{4001}\PY{p}{)}
-\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{grid spacing h =}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{x\PYZus{}grid}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]} \PY{o}{\PYZhy{}} \PY{n}{x\PYZus{}grid}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{| points per shortest wavelength at N=50:}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
-      \PY{p}{(}\PY{l+m+mi}{2}\PY{o}{*}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{o}{/}\PY{l+m+mi}{50}\PY{p}{)} \PY{o}{/} \PY{p}{(}\PY{n}{x\PYZus{}grid}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]} \PY{o}{\PYZhy{}} \PY{n}{x\PYZus{}grid}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{p}{)}\PY{p}{)}
+\PY{n}{h} \PY{o}{=} \PY{n}{x\PYZus{}grid}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]} \PY{o}{\PYZhy{}} \PY{n}{x\PYZus{}grid}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{grid spacing h = }\PY{l+s+si}{\PYZob{}}\PY{n}{h}\PY{l+s+si}{:}\PY{l+s+s2}{.4e}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{points per shortest wavelength at N=50: }\PY{l+s+si}{\PYZob{}}\PY{p}{(}\PY{l+m+mi}{2}\PY{o}{*}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{o}{/}\PY{l+m+mi}{50}\PY{p}{)}\PY{o}{/}\PY{n}{h}\PY{l+s+si}{:}\PY{l+s+s2}{.1f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
 \end{Verbatim}
 \end{tcolorbox}
 
     \begin{Verbatim}[commandchars=\\\{\}]
-grid spacing h = 0.0015707963267947989 | points per shortest wavelength at N=50:
-80.00000000000499
+grid spacing h = 1.5708e-03
+points per shortest wavelength at N=50: 80.0
     \end{Verbatim}
 
     \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{44}{\boxspacing}
+\prompt{In}{incolor}{17}{\boxspacing}
 \begin{Verbatim}[commandchars=\\\{\}]
 \PY{n}{fig}\PY{p}{,} \PY{n}{ax} \PY{o}{=} \PY{n}{plt}\PY{o}{.}\PY{n}{subplots}\PY{p}{(}\PY{n}{figsize}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{11}\PY{p}{,} \PY{l+m+mi}{5}\PY{p}{)}\PY{p}{)}
 \PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{x\PYZus{}grid}\PY{p}{,} \PY{n}{x\PYZus{}grid}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{k\PYZhy{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mf}{2.5}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+sa}{r}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZdl{}f(x)=x\PYZdl{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
@@ -1176,36 +1123,32 @@ grid spacing h = 0.0015707963267947989 | points per shortest wavelength at N=50:
 \end{tcolorbox}
 
     \begin{center}
-    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{CM2607_Part01_files/CM2607_Part01_45_0.png}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{258872_files/258872_49_0.png}
     \end{center}
     { \hspace*{\fill} \\}
     
-    As \(N\) grows, \(S_N\) hugs the line more closely in the interior. Near
-\(x=\pm\pi\) every partial sum has to fall to \(0\), the midpoint of the
-jump from \(\pi\) to \(-\pi\), and it overshoots just before doing so.
+    In the interior \(S_N\) approaches the line as \(N\) grows. At
+\(x=\pm\pi\) every \(S_N\) equals \(0\), the midpoint of the jump
+between \(\pi\) and \(-\pi\), with an overshoot just before the jump.
 
-    \subsection{\texorpdfstring{3.3 Interior RMS error vs
-\(N\)}{3.3 Interior RMS error vs N}}\label{interior-rms-error-vs-n}
+    \subsection{3. Interior RMS error}\label{interior-rms-error}
 
-\[E_{\text{RMS}}(N) = \sqrt{\frac{1}{M}\sum_{j=1}^{M}\left(S_N(x_j) - x_j\right)^2},\qquad x_j \in [-0.9\pi,\,0.9\pi],\; M = 20001.\]
-
-Restricting to \(|x|\le0.9\pi\) keeps the discontinuities out of the
-measurement.
+    \[E_{\mathrm{RMS}}(N) = \sqrt{\frac1M\sum_{j=1}^{M}\bigl(S_N(x_j)-x_j\bigr)^2},\qquad x_j\in[-0.9\pi,\,0.9\pi],\quad M=20001,\quad N=1,\dots,60.\]
 
     \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{45}{\boxspacing}
+\prompt{In}{incolor}{18}{\boxspacing}
 \begin{Verbatim}[commandchars=\\\{\}]
 \PY{n}{x\PYZus{}int} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{linspace}\PY{p}{(}\PY{o}{\PYZhy{}}\PY{l+m+mf}{0.9}\PY{o}{*}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{p}{,} \PY{l+m+mf}{0.9}\PY{o}{*}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{p}{,} \PY{l+m+mi}{20001}\PY{p}{)}
 \PY{n}{Ns} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{arange}\PY{p}{(}\PY{l+m+mi}{1}\PY{p}{,} \PY{l+m+mi}{61}\PY{p}{)}
 \PY{n}{rms} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{array}\PY{p}{(}\PY{p}{[}\PY{n}{np}\PY{o}{.}\PY{n}{sqrt}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{mean}\PY{p}{(}\PY{p}{(}\PY{n}{fourier\PYZus{}partial\PYZus{}sum}\PY{p}{(}\PY{n}{x\PYZus{}int}\PY{p}{,} \PY{n}{N}\PY{p}{)} \PY{o}{\PYZhy{}} \PY{n}{x\PYZus{}int}\PY{p}{)}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}\PY{p}{)}\PY{p}{)} \PY{k}{for} \PY{n}{N} \PY{o+ow}{in} \PY{n}{Ns}\PY{p}{]}\PY{p}{)}
 
-\PY{n}{slope}\PY{p}{,} \PY{n}{intercept} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{polyfit}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{log}\PY{p}{(}\PY{n}{Ns}\PY{p}{[}\PY{l+m+mi}{9}\PY{p}{:}\PY{p}{]}\PY{p}{)}\PY{p}{,} \PY{n}{np}\PY{o}{.}\PY{n}{log}\PY{p}{(}\PY{n}{rms}\PY{p}{[}\PY{l+m+mi}{9}\PY{p}{:}\PY{p}{]}\PY{p}{)}\PY{p}{,} \PY{l+m+mi}{1}\PY{p}{)}   \PY{c+c1}{\PYZsh{} fit on N \PYZgt{}= 10}
+\PY{n}{slope}\PY{p}{,} \PY{n}{intercept} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{polyfit}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{log}\PY{p}{(}\PY{n}{Ns}\PY{p}{[}\PY{l+m+mi}{9}\PY{p}{:}\PY{p}{]}\PY{p}{)}\PY{p}{,} \PY{n}{np}\PY{o}{.}\PY{n}{log}\PY{p}{(}\PY{n}{rms}\PY{p}{[}\PY{l+m+mi}{9}\PY{p}{:}\PY{p}{]}\PY{p}{)}\PY{p}{,} \PY{l+m+mi}{1}\PY{p}{)}   \PY{c+c1}{\PYZsh{} fit for N \PYZgt{}= 10}
 \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{RMS error: N=1 \PYZhy{}\PYZgt{} }\PY{l+s+si}{\PYZob{}}\PY{n}{rms}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{, N=10 \PYZhy{}\PYZgt{} }\PY{l+s+si}{\PYZob{}}\PY{n}{rms}\PY{p}{[}\PY{l+m+mi}{9}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{, N=60 \PYZhy{}\PYZgt{} }\PY{l+s+si}{\PYZob{}}\PY{n}{rms}\PY{p}{[}\PY{o}{\PYZhy{}}\PY{l+m+mi}{1}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{.5f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
 \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{log\PYZhy{}log least\PYZhy{}squares slope (N = 10..60): }\PY{l+s+si}{\PYZob{}}\PY{n}{slope}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
 
 \PY{n}{fig}\PY{p}{,} \PY{n}{ax} \PY{o}{=} \PY{n}{plt}\PY{o}{.}\PY{n}{subplots}\PY{p}{(}\PY{n}{figsize}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{8}\PY{p}{,} \PY{l+m+mi}{5}\PY{p}{)}\PY{p}{)}
 \PY{n}{ax}\PY{o}{.}\PY{n}{loglog}\PY{p}{(}\PY{n}{Ns}\PY{p}{,} \PY{n}{rms}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{o\PYZhy{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{ms}\PY{o}{=}\PY{l+m+mf}{3.5}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{interior RMS error}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
-\PY{n}{ax}\PY{o}{.}\PY{n}{loglog}\PY{p}{(}\PY{n}{Ns}\PY{p}{,} \PY{n}{np}\PY{o}{.}\PY{n}{exp}\PY{p}{(}\PY{n}{intercept}\PY{p}{)}\PY{o}{*}\PY{n}{Ns}\PY{o}{*}\PY{o}{*}\PY{n}{slope}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{r\PYZhy{}\PYZhy{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+sa}{f}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{fit: slope }\PY{l+s+si}{\PYZob{}}\PY{n}{slope}\PY{l+s+si}{:}\PY{l+s+s1}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{loglog}\PY{p}{(}\PY{n}{Ns}\PY{p}{,} \PY{n}{np}\PY{o}{.}\PY{n}{exp}\PY{p}{(}\PY{n}{intercept}\PY{p}{)}\PY{o}{*}\PY{n}{Ns}\PY{o}{*}\PY{o}{*}\PY{n}{slope}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{r\PYZhy{}\PYZhy{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+sa}{f}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{fit (N \PYZgt{}= 10): slope }\PY{l+s+si}{\PYZob{}}\PY{n}{slope}\PY{l+s+si}{:}\PY{l+s+s1}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
 \PY{n}{ax}\PY{o}{.}\PY{n}{loglog}\PY{p}{(}\PY{n}{Ns}\PY{p}{,} \PY{n}{rms}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{o}{*}\PY{n}{Ns}\PY{o}{*}\PY{o}{*}\PY{o}{\PYZhy{}}\PY{l+m+mf}{1.0}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{k:}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+sa}{r}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{reference \PYZdl{}}\PY{l+s+s1}{\PYZbs{}}\PY{l+s+s1}{propto N\PYZca{}}\PY{l+s+s1}{\PYZob{}}\PY{l+s+s1}{\PYZhy{}1\PYZcb{}\PYZdl{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
 \PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}xlabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZdl{}N\PYZdl{} (number of terms)}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{p}{;} \PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}ylabel}\PY{p}{(}\PY{l+s+sa}{r}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZdl{}E\PYZus{}}\PY{l+s+si}{\PYZob{}RMS\PYZcb{}}\PY{l+s+s1}{(N)\PYZdl{} on \PYZdl{}[\PYZhy{}0.9}\PY{l+s+s1}{\PYZbs{}}\PY{l+s+s1}{pi, 0.9}\PY{l+s+s1}{\PYZbs{}}\PY{l+s+s1}{pi]\PYZdl{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
 \PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}title}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Interior convergence of the Fourier partial sums}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{p}{;} \PY{n}{ax}\PY{o}{.}\PY{n}{legend}\PY{p}{(}\PY{p}{)}
@@ -1219,60 +1162,55 @@ log-log least-squares slope (N = 10..60): -0.959
     \end{Verbatim}
 
     \begin{center}
-    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{CM2607_Part01_files/CM2607_Part01_48_1.png}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{258872_files/258872_53_1.png}
     \end{center}
     { \hspace*{\fill} \\}
     
-    \textbf{Comment on the convergence.}
+    \textbf{Convergence.}
 
 \begin{itemize}
 \tightlist
 \item
-  On log--log axes the error is roughly a straight line with slope about
-  \(-1\), i.e.~\textbf{algebraic convergence}
-  \(E_{\text{RMS}} = O(N^{-1})\). It is not exponential.
+  The log-log plot is close to a straight line with slope about \(-1\):
+  algebraic convergence, \(E_{\mathrm{RMS}}=O(N^{-1})\). It is not
+  exponential.
 \item
-  \textbf{Why \(N^{-1}\):} the error is the tail
-  \(\sum_{n>N} b_n\sin nx\) with \(|b_n| = 2/n\). Away from the jump the
-  alternating signs make the tail behave like its first term, about
-  \(O(1/N)\), with a constant that grows as \(x\) approaches \(\pm\pi\).
-  Coefficient decay is set by smoothness: the jump in the periodic
-  extension forces \(b_n\sim1/n\). A continuous periodic function with a
-  kink would give \(1/n^2\), and a smooth periodic function would give
-  exponential decay.
+  The error is the tail \(\sum_{n>N} b_n\sin nx\) with \(|b_n|=2/n\).
+  Away from the jump the alternating signs make the tail comparable to
+  its first term, \(O(1/N)\), with a constant that grows as
+  \(x\to\pm\pi\). The \(1/n\) decay of \(b_n\) is caused by the jump in
+  the periodic extension; a continuous function with a kink gives
+  \(1/n^2\) and an analytic periodic function gives exponential decay.
 \item
-  The small wiggles in the curve come from how the oscillating error
-  interacts with the fixed interval endpoint \(0.9\pi\). They do not
-  change the overall rate.
-\item
-  Slow \(1/N\) convergence is the practical cost of representing a
-  discontinuous signal with smooth sine waves.
+  The small oscillations in the curve come from the oscillating error
+  interacting with the fixed endpoint \(0.9\pi\). The fitted slope is
+  \(-0.96\) rather than exactly \(-1\) because the asymptotic regime is
+  not fully reached by \(N=60\).
 \end{itemize}
 
-    \subsection{\texorpdfstring{3.4 Behaviour near the jump at \(x=\pi\):
-Gibbs
-phenomenon}{3.4 Behaviour near the jump at x=\textbackslash pi: Gibbs phenomenon}}\label{behaviour-near-the-jump-at-xpi-gibbs-phenomenon}
+    \subsection{\texorpdfstring{4. Gibbs phenomenon near
+\(x=\pi\)}{4. Gibbs phenomenon near x=\textbackslash pi}}\label{gibbs-phenomenon-near-xpi}
 
-This uses a grid of 20001 points on \([0.8\pi,\pi]\) (spacing about
-\(3\times10^{-5}\)). That is several hundred points per oscillation even
-for \(N=100\), whose wavelength is about \(0.063\), so the peak heights
-are captured accurately.
+    Grid: 20001 points on \([0.8\pi,\pi]\) (spacing
+\(\approx 3\times10^{-5}\)), about 2000 points per oscillation even for
+\(N=100\) (wavelength \(\approx 0.063\)).
 
     \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
-\prompt{In}{incolor}{46}{\boxspacing}
+\prompt{In}{incolor}{19}{\boxspacing}
 \begin{Verbatim}[commandchars=\\\{\}]
 \PY{n}{x\PYZus{}near} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{linspace}\PY{p}{(}\PY{l+m+mf}{0.8}\PY{o}{*}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{p}{,} \PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{p}{,} \PY{l+m+mi}{20001}\PY{p}{)}
-\PY{n}{gibbs\PYZus{}limit} \PY{o}{=} \PY{l+m+mi}{2}\PY{o}{*}\PY{n}{sici}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{p}{)}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}          \PY{c+c1}{\PYZsh{} 2*Si(pi), the limiting peak height of S\PYZus{}N}
+\PY{n}{gibbs\PYZus{}limit} \PY{o}{=} \PY{l+m+mi}{2}\PY{o}{*}\PY{n}{sici}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{p}{)}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}          \PY{c+c1}{\PYZsh{} 2 Si(pi), limiting peak height of S\PYZus{}N}
+
 \PY{n}{fig}\PY{p}{,} \PY{n}{ax} \PY{o}{=} \PY{n}{plt}\PY{o}{.}\PY{n}{subplots}\PY{p}{(}\PY{n}{figsize}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{11}\PY{p}{,} \PY{l+m+mf}{5.5}\PY{p}{)}\PY{p}{)}
 \PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{x\PYZus{}near}\PY{p}{,} \PY{n}{x\PYZus{}near}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{k\PYZhy{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mf}{2.5}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+sa}{r}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZdl{}f(x)=x\PYZdl{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
-\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{N}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}4}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{peak x}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}9}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{max S\PYZus{}N}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}9}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{S\PYZus{}N \PYZhy{} π}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}9}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{S\PYZus{}N \PYZhy{} f(x\PYZus{}peak)}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}16}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{(π \PYZhy{} x\PYZus{}peak)·N}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}15}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{N}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}4}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{peak x}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}9}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{max S\PYZus{}N}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}9}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{S\PYZus{}N\PYZhy{}pi}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}9}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{S\PYZus{}N\PYZhy{}f(x\PYZus{}pk)}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}12}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{(pi\PYZhy{}x\PYZus{}pk)*N}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}12}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{pi\PYZhy{}x\PYZus{}pk}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}9}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
 \PY{k}{for} \PY{n}{N}\PY{p}{,} \PY{n}{col} \PY{o+ow}{in} \PY{n+nb}{zip}\PY{p}{(}\PY{p}{(}\PY{l+m+mi}{10}\PY{p}{,} \PY{l+m+mi}{30}\PY{p}{,} \PY{l+m+mi}{100}\PY{p}{)}\PY{p}{,} \PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{tab:green}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{tab:blue}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{tab:red}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{p}{)}\PY{p}{:}
     \PY{n}{S} \PY{o}{=} \PY{n}{fourier\PYZus{}partial\PYZus{}sum}\PY{p}{(}\PY{n}{x\PYZus{}near}\PY{p}{,} \PY{n}{N}\PY{p}{)}
     \PY{n}{k} \PY{o}{=} \PY{n}{S}\PY{o}{.}\PY{n}{argmax}\PY{p}{(}\PY{p}{)}
     \PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{x\PYZus{}near}\PY{p}{,} \PY{n}{S}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{n}{col}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mf}{1.2}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+sa}{f}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZdl{}S\PYZus{}}\PY{l+s+se}{\PYZob{}\PYZob{}}\PY{l+s+si}{\PYZob{}}\PY{n}{N}\PY{l+s+si}{\PYZcb{}}\PY{l+s+se}{\PYZcb{}\PYZcb{}}\PY{l+s+s1}{\PYZdl{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
     \PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{x\PYZus{}near}\PY{p}{[}\PY{n}{k}\PY{p}{]}\PY{p}{,} \PY{n}{S}\PY{p}{[}\PY{n}{k}\PY{p}{]}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{o}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{n}{col}\PY{p}{,} \PY{n}{ms}\PY{o}{=}\PY{l+m+mi}{7}\PY{p}{)}
-    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{N}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}4}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{n}{x\PYZus{}near}\PY{p}{[}\PY{n}{k}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}9.5f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{n}{S}\PY{p}{[}\PY{n}{k}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}9.5f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{n}{S}\PY{p}{[}\PY{n}{k}\PY{p}{]}\PY{o}{\PYZhy{}}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}9.5f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{n}{S}\PY{p}{[}\PY{n}{k}\PY{p}{]}\PY{o}{\PYZhy{}}\PY{n}{x\PYZus{}near}\PY{p}{[}\PY{n}{k}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}16.5f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+s2}{\PYZdq{}}
-          \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{o}{\PYZhy{}}\PY{n}{x\PYZus{}near}\PY{p}{[}\PY{n}{k}\PY{p}{]}\PY{p}{)}\PY{o}{*}\PY{n}{N}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}15.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{N}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}4}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{n}{x\PYZus{}near}\PY{p}{[}\PY{n}{k}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}9.5f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{n}{S}\PY{p}{[}\PY{n}{k}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}9.5f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{n}{S}\PY{p}{[}\PY{n}{k}\PY{p}{]}\PY{o}{\PYZhy{}}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}9.5f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{n}{S}\PY{p}{[}\PY{n}{k}\PY{p}{]}\PY{o}{\PYZhy{}}\PY{n}{x\PYZus{}near}\PY{p}{[}\PY{n}{k}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}12.5f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+s2}{\PYZdq{}}
+          \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{o}{\PYZhy{}}\PY{n}{x\PYZus{}near}\PY{p}{[}\PY{n}{k}\PY{p}{]}\PY{p}{)}\PY{o}{*}\PY{n}{N}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}12.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+si}{\PYZob{}}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{o}{\PYZhy{}}\PY{n}{x\PYZus{}near}\PY{p}{[}\PY{n}{k}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}9.5f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
 \PY{n}{ax}\PY{o}{.}\PY{n}{axhline}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{gray}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{ls}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{:}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mi}{1}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+sa}{r}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZdl{}}\PY{l+s+s1}{\PYZbs{}}\PY{l+s+s1}{pi\PYZdl{} (left limit of \PYZdl{}f\PYZdl{})}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
 \PY{n}{ax}\PY{o}{.}\PY{n}{axhline}\PY{p}{(}\PY{n}{gibbs\PYZus{}limit}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{m}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{ls}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZhy{}\PYZhy{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mi}{1}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+sa}{rf}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZdl{}2}\PY{l+s+s1}{\PYZbs{}}\PY{l+s+s1}{,}\PY{l+s+s1}{\PYZbs{}}\PY{l+s+s1}{mathrm}\PY{l+s+se}{\PYZob{}\PYZob{}}\PY{l+s+s1}{Si}\PY{l+s+se}{\PYZcb{}\PYZcb{}}\PY{l+s+s1}{(}\PY{l+s+s1}{\PYZbs{}}\PY{l+s+s1}{pi)}\PY{l+s+s1}{\PYZbs{}}\PY{l+s+s1}{approx}\PY{l+s+si}{\PYZob{}}\PY{n}{gibbs\PYZus{}limit}\PY{l+s+si}{:}\PY{l+s+s1}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{\PYZdl{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
 \PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}xticks}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{o}{*}\PY{n}{np}\PY{o}{.}\PY{n}{array}\PY{p}{(}\PY{p}{[}\PY{l+m+mf}{0.8}\PY{p}{,} \PY{l+m+mf}{0.85}\PY{p}{,} \PY{l+m+mf}{0.9}\PY{p}{,} \PY{l+m+mf}{0.95}\PY{p}{,} \PY{l+m+mf}{1.0}\PY{p}{]}\PY{p}{)}\PY{p}{,}
@@ -1280,112 +1218,86 @@ are captured accurately.
 \PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}xlabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZdl{}x\PYZdl{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{p}{;} \PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}ylabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{value}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
 \PY{n}{ax}\PY{o}{.}\PY{n}{set\PYZus{}title}\PY{p}{(}\PY{l+s+sa}{r}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Gibbs phenomenon near the jump at \PYZdl{}x=}\PY{l+s+s1}{\PYZbs{}}\PY{l+s+s1}{pi\PYZdl{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
 \PY{n}{ax}\PY{o}{.}\PY{n}{legend}\PY{p}{(}\PY{n}{loc}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{lower left}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{p}{;} \PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
-\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{limit: 2 Si(pi) = }\PY{l+s+si}{\PYZob{}}\PY{n}{gibbs\PYZus{}limit}\PY{l+s+si}{:}\PY{l+s+s2}{.6f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{, overshoot \PYZhy{}\PYZgt{} }\PY{l+s+si}{\PYZob{}}\PY{n}{gibbs\PYZus{}limit}\PY{o}{\PYZhy{}}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{l+s+si}{:}\PY{l+s+s2}{.6f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+s2}{\PYZdq{}}
-      \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{= }\PY{l+s+si}{\PYZob{}}\PY{l+m+mi}{100}\PY{o}{*}\PY{p}{(}\PY{n}{gibbs\PYZus{}limit}\PY{o}{\PYZhy{}}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{p}{)}\PY{o}{/}\PY{p}{(}\PY{l+m+mi}{2}\PY{o}{*}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZpc{} of the jump}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+se}{\PYZbs{}n}\PY{l+s+s2}{2 Si(pi) = }\PY{l+s+si}{\PYZob{}}\PY{n}{gibbs\PYZus{}limit}\PY{l+s+si}{:}\PY{l+s+s2}{.6f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{; overshoot above pi = }\PY{l+s+si}{\PYZob{}}\PY{n}{gibbs\PYZus{}limit}\PY{o}{\PYZhy{}}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{l+s+si}{:}\PY{l+s+s2}{.6f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ }\PY{l+s+s2}{\PYZdq{}}
+      \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{= }\PY{l+s+si}{\PYZob{}}\PY{l+m+mi}{100}\PY{o}{*}\PY{p}{(}\PY{n}{gibbs\PYZus{}limit}\PY{o}{\PYZhy{}}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{p}{)}\PY{o}{/}\PY{p}{(}\PY{l+m+mi}{2}\PY{o}{*}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZpc{} of the jump (2 pi)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{peak height / pi = }\PY{l+s+si}{\PYZob{}}\PY{n}{gibbs\PYZus{}limit}\PY{o}{/}\PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{l+s+si}{:}\PY{l+s+s2}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
 \end{Verbatim}
 \end{tcolorbox}
 
     \begin{Verbatim}[commandchars=\\\{\}]
-   N    peak x   max S\_N   S\_N - π  S\_N - f(x\_peak)  (π - x\_peak)·N
-  10   2.85599   3.41395   0.27235          0.55795          2.8560
-  30   3.04024   3.60199   0.46039          0.56174          3.0404
- 100   3.11049   3.67272   0.53113          0.56223          3.1102
+   N    peak x   max S\_N    S\_N-pi  S\_N-f(x\_pk)  (pi-x\_pk)*N   pi-x\_pk
+  10   2.85599   3.41395   0.27235      0.55795       2.8560   0.28560
+  30   3.04024   3.60199   0.46039      0.56174       3.0404   0.10135
+ 100   3.11049   3.67272   0.53113      0.56223       3.1102   0.03110
     \end{Verbatim}
 
     \begin{center}
-    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{CM2607_Part01_files/CM2607_Part01_51_1.png}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{258872_files/258872_57_1.png}
     \end{center}
     { \hspace*{\fill} \\}
     
     \begin{Verbatim}[commandchars=\\\{\}]
 
-limit: 2 Si(pi) = 3.703874, overshoot -> 0.562281 = 8.949\% of the jump
+2 Si(pi) = 3.703874; overshoot above pi = 0.562281 = 8.949\% of the jump (2 pi)
+peak height / pi = 1.1790
     \end{Verbatim}
 
-    \textbf{Identifying the Gibbs phenomenon.} Just to the left of
-\(x=\pi\), every partial sum rises \textbf{above} \(f(\pi^-) = \pi\) to
-a peak of about \(3.70\), then falls steeply to \(S_N(\pi) = 0\), the
-midpoint of the jump between \(\pi\) and \(-\pi\). The table shows that
-as \(N\) increases from 10 to 100:
+    \textbf{Gibbs phenomenon.} Just left of \(x=\pi\) each \(S_N\) rises
+above \(f(\pi^-)=\pi\) and then falls to \(S_N(\pi)=0\). From \(N=10\)
+to \(N=100\):
 
 \begin{itemize}
 \tightlist
 \item
-  the \textbf{error at the peak,
-  \(S_N(x_{\text{peak}}) - f(x_{\text{peak}}) \approx 0.56\), stays
-  essentially constant}. This is the key column;
+  the error at the peak,
+  \(S_N(x_{\mathrm{peak}})-f(x_{\mathrm{peak}})\), stays near \(0.56\);
 \item
-  the peak value itself climbs toward
-  \(2\,\mathrm{Si}(\pi) \approx 3.7038\), i.e.~an overshoot above
-  \(f(\pi^-)=\pi\) of \(0.562\), about \textbf{9\% of the jump} of size
-  \(2\pi\). For small \(N\) the peak looks lower only because it sits
-  further from \(\pi\), where \(f\) itself is smaller;
+  the peak height tends to \(2\,\mathrm{Si}(\pi)\approx3.7039\), an
+  overshoot of \(0.562\) above \(\pi\), about \(9\%\) of the jump
+  \(2\pi\) (peak height \(=1.179\,\pi\), i.e.~the half-jump scaled by
+  \(\frac{2}{\pi}\mathrm{Si}(\pi)\));
 \item
-  the \textbf{peak moves toward the jump}, since
-  \((\pi - x_{\text{peak}})\cdot N \to \pi\), so the peak sits at
-  \(x_{\text{peak}} \approx \pi - \pi/N\);
-\item
-  the oscillations get narrower but not smaller.
+  the peak moves toward the jump at \(x_{\mathrm{peak}}=\pi-\pi/(N+1)\),
+  so the oscillations become narrower but not smaller.
 \end{itemize}
 
-\textbf{Why increasing \(N\) does not remove the overshoot.} For any
-\textbf{fixed} \(x<\pi\), \(S_N(x)\to x\) as \(N\to\infty\) (Dirichlet's
-theorem), so convergence holds pointwise. But the overshoot is not tied
-to a fixed \(x\). It rides along with the point
-\(x_N \approx \pi - \pi/N\), which slides toward the jump as \(N\)
-grows. A fixed point is eventually passed by the peak and then
-converges, but there is always a new point closer to \(\pi\) where the
-error is still about \(0.56\). So
+\textbf{Why larger \(N\) does not remove the overshoot.} For each fixed
+\(x<\pi\), \(S_N(x)\to x\) (Dirichlet), so pointwise convergence holds.
+The overshoot is not attached to a fixed \(x\): it travels with
+\(x_N\approx\pi-\pi/(N+1)\) toward the jump, so for every \(N\) there is
+a point where the error is still about \(0.56\). Hence
+\[\sup_{x\in(0,\pi)}|S_N(x)-f(x)|\not\to0,\] and the convergence is not
+uniform near the discontinuity. It cannot be uniform: each \(S_N\) is
+continuous, a uniform limit of continuous functions is continuous, and
+\(f\) has a jump. The constant height comes from the Dirichlet kernel
+integral, which near the jump becomes the sine integral
+\(\frac{2}{\pi}\int_0^{\pi}\frac{\sin u}{u}\,du\approx1.179\),
+independent of \(N\).
 
-\[\sup_{x\in(0,\pi)} |S_N(x) - f(x)| \not\to 0,\]
+The overshoot region has width \(O(1/N)\), so the mean-square error
+still tends to zero. Over the full period, Parseval gives
+\(E_{\mathrm{RMS}}=\sqrt{2\sum_{n>N}n^{-2}}\sim\sqrt{2/N}\), slower than
+the interior rate of Section 3 because it includes the jump region.
 
-which means the convergence is \textbf{not uniform} near the
-discontinuity. It cannot be: each \(S_N\) is continuous, and a uniform
-limit of continuous functions is continuous, whereas \(f\) has a jump.
-The limiting height comes from the Dirichlet-kernel integral, which near
-the jump turns into the sine integral
-\(\frac{2}{\pi}\int_0^{\pi}\frac{\sin u}{u}\,du\). The jump is scaled by
-this factor, which is about 1.179, independent of \(N\). In mean square
-(the \(L^2\) sense) the error does still go to 0, because the overshoot
-region has width \(O(1/N)\). That is why the RMS error in 3.3 decreases
-while the peak error does not.
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{20}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k}{for} \PY{n}{N} \PY{o+ow}{in} \PY{p}{(}\PY{l+m+mi}{10}\PY{p}{,} \PY{l+m+mi}{30}\PY{p}{,} \PY{l+m+mi}{100}\PY{p}{)}\PY{p}{:}
+    \PY{n}{tail} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}\PY{o}{/}\PY{l+m+mi}{6} \PY{o}{\PYZhy{}} \PY{n}{np}\PY{o}{.}\PY{n}{sum}\PY{p}{(}\PY{l+m+mf}{1.0}\PY{o}{/}\PY{n}{np}\PY{o}{.}\PY{n}{arange}\PY{p}{(}\PY{l+m+mi}{1}\PY{p}{,} \PY{n}{N} \PY{o}{+} \PY{l+m+mi}{1}\PY{p}{)}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{N=}\PY{l+s+si}{\PYZob{}}\PY{n}{N}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZgt{}3}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{: full\PYZhy{}period RMS error (Parseval) = }\PY{l+s+si}{\PYZob{}}\PY{n}{np}\PY{o}{.}\PY{n}{sqrt}\PY{p}{(}\PY{l+m+mi}{2}\PY{o}{*}\PY{n}{tail}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{   sqrt(2/N) = }\PY{l+s+si}{\PYZob{}}\PY{n}{np}\PY{o}{.}\PY{n}{sqrt}\PY{p}{(}\PY{l+m+mi}{2}\PY{o}{/}\PY{n}{N}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
 
-\emph{Practical note:} this is why truncated Fourier representations of
-signals with jumps (square waves, image edges) show ``ringing''.
-Smoothing the coefficients with σ-factors or Fejér averaging can
-suppress the overshoot.
+    \begin{Verbatim}[commandchars=\\\{\}]
+N= 10: full-period RMS error (Parseval) = 0.4363   sqrt(2/N) = 0.4472
+N= 30: full-period RMS error (Parseval) = 0.2561   sqrt(2/N) = 0.2582
+N=100: full-period RMS error (Parseval) = 0.1411   sqrt(2/N) = 0.1414
+    \end{Verbatim}
 
-    \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
-
-\subsubsection{Summary}\label{summary}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Task
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Key result
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-1 & Unique global minimum \((1.6754,\,-1.2319)\), \(L^*\approx-0.8328\);
-\(H \succ 0\) everywhere, so \(L\) is strictly convex; both parameters
-shrink toward 0 as \(c\) grows; shift ≈0.08--0.10 for
-\(\delta=\pm0.02\), \(dp^*/dc\approx(-3.9,\,1.97)\) \\
-2 & \(C(t) = 20e^{-0.3t}-19e^{-0.5t}\); DOP853 max error at tolerance
-level; \(A \approx 26.94\) = cumulative exposure \\
-3 & \(b_n = 2(-1)^{n+1}/n\); interior RMS error \(\sim N^{-1}\); Gibbs
-overshoot tends to \(2\mathrm{Si}(\pi)-\pi \approx 0.562\) (≈9\% of
-jump) and does not vanish \\
-\end{longtable}
-}
-
-    Github repo: https://github.com/dineth20241768iit/CM2607\_CW
+    Truncated Fourier representations of signals with jumps (square waves,
+image edges) therefore show ringing near the discontinuity. Lanczos
+sigma factors or Fejer averaging suppress it.
 
 
     % Add a bibliography block to the postdoc

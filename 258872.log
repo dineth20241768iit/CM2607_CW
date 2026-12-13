@@ -1,9 +1,9 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.12.13)  13 DEC 2026 18:31
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.12.13)  13 DEC 2026 20:54
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**./CM2607_Part01.tex
-(CM2607_Part01.tex
+**./258872.tex
+(258872.tex
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-11-26>
 (C:\Users\dinet\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
@@ -1207,8 +1207,8 @@ Package: mathrsfs 1996/01/01 Math RSFS package v1.0 (jk)
 Package hyperref Info: Option `breaklinks' set `true' on input line 402.
 Package hyperref Info: Option `colorlinks' set `true' on input line 402.
 
-(CM2607_Part01.aux)
-\openout1 = `CM2607_Part01.aux'.
+No file 258872.aux.
+\openout1 = `258872.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 409.
 LaTeX Font Info:    ... okay on input line 409.
@@ -1234,7 +1234,6 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
 Package caption Info: longtable package is loaded.
-
 (C:\Users\dinet\AppData\Local\Programs\MiKTeX\tex/latex/caption\ltcaption.sty
 Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
 )
@@ -1455,10 +1454,11 @@ LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
 (Font)                  OMX/cmex/m/n --> TU/latinmodern-math.otf(3)/b/n on inpu
 t line 409.
 Package hyperref Info: Link coloring ON on input line 409.
-(CM2607_Part01.out) (CM2607_Part01.out)
 \@outlinefile=\write5
-\openout5 = `CM2607_Part01.out'.
+\openout5 = `258872.out'.
 
+
+Package hyperref Warning: Rerun to get /PageLabels entry.
 
 
 LaTeX Warning: No \author given.
@@ -1491,116 +1491,89 @@ File: ursfs.fd 1998/03/24 rsfs font definition file (jk)
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10.95> not available
 (Font)              Font shape `TU/lmtt/b/n' tried instead on input line 427.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 10.95116pt on input line 451.
+(Font)              scaled to size 10.95116pt on input line 449.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 7.6658pt on input line 451.
+(Font)              scaled to size 7.6658pt on input line 449.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 5.47559pt on input line 451.
+(Font)              scaled to size 5.47559pt on input line 449.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 10.94882pt on input line 451.
+(Font)              scaled to size 10.94882pt on input line 449.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 7.66417pt on input line 451.
+(Font)              scaled to size 7.66417pt on input line 449.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 5.47441pt on input line 451.
+(Font)              scaled to size 5.47441pt on input line 449.
 
 
 LaTeX Font Warning: Font shape `U/rsfs/m/n' in size <5.475> not available
-(Font)              size <5> substituted on input line 451.
+(Font)              size <5> substituted on input line 449.
 
 [1
 
 ] [2] [3] [4]
-File: CM2607_Part01_files/CM2607_Part01_20_0.png Graphic file (type bmp)
-<CM2607_Part01_files/CM2607_Part01_20_0.png>
- [5]
-Underfull \hbox (badness 10000) in paragraph at lines 723--724
+File: 258872_files/258872_18_0.png Graphic file (type bmp)
+<258872_files/258872_18_0.png>
+
+Underfull \hbox (badness 10000) in paragraph at lines 688--689
 
  []
 
-[6] [7]
+[5] [6] [7]
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <12> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 879.
- [8] [9]
-Missing character: There is no ≈ in font [lmmono10-regular]:!
-Missing character: There is no ≈ in font [lmmono10-regular]:!
-File: CM2607_Part01_files/CM2607_Part01_34_0.png Graphic file (type bmp)
-<CM2607_Part01_files/CM2607_Part01_34_0.png>
-
-Underfull \hbox (badness 10000) in paragraph at lines 992--993
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 844.
+ [8]
+File: 258872_files/258872_35_0.png Graphic file (type bmp)
+<258872_files/258872_35_0.png>
+ [9]
+Underfull \hbox (badness 10000) in paragraph at lines 951--952
 
  []
 
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 12.00128pt on input line 959.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 8.00085pt on input line 959.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 11.99872pt on input line 959.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 7.99915pt on input line 959.
 [10]
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 12.00128pt on input line 1001.
+(Font)              scaled to size 14.40152pt on input line 1021.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 8.00085pt on input line 1001.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 11.99872pt on input line 1001.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 7.99915pt on input line 1001.
+(Font)              scaled to size 10.00107pt on input line 1021.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 14.40152pt on input line 1059.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 10.00107pt on input line 1059.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 7.00075pt on input line 1059.
+(Font)              scaled to size 7.00075pt on input line 1021.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 14.39845pt on input line 1059.
+(Font)              scaled to size 14.39845pt on input line 1021.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 9.99893pt on input line 1059.
+(Font)              scaled to size 9.99893pt on input line 1021.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 6.99925pt on input line 1059.
+(Font)              scaled to size 6.99925pt on input line 1021.
  [11] [12]
-File: CM2607_Part01_files/CM2607_Part01_45_0.png Graphic file (type bmp)
-<CM2607_Part01_files/CM2607_Part01_45_0.png>
- [13]
-Underfull \hbox (badness 10000) in paragraph at lines 1181--1182
+File: 258872_files/258872_49_0.png Graphic file (type bmp)
+<258872_files/258872_49_0.png>
+
+Underfull \hbox (badness 10000) in paragraph at lines 1128--1129
+
+ []
+
+[13]
+File: 258872_files/258872_53_1.png Graphic file (type bmp)
+<258872_files/258872_53_1.png>
+
+Underfull \hbox (badness 10000) in paragraph at lines 1167--1168
 
  []
 
 [14]
-File: CM2607_Part01_files/CM2607_Part01_48_1.png Graphic file (type bmp)
-<CM2607_Part01_files/CM2607_Part01_48_1.png>
-
-Underfull \hbox (badness 10000) in paragraph at lines 1224--1225
-
- []
-
-Missing character: There is no π in font [lmmono10-regular]:!
-Missing character: There is no π in font [lmmono10-regular]:!
-[15]
-Missing character: There is no π in font [lmmono10-regular]:!
-Missing character: There is no π in font [lmmono10-regular]:!
-File: CM2607_Part01_files/CM2607_Part01_51_1.png Graphic file (type bmp)
-<CM2607_Part01_files/CM2607_Part01_51_1.png>
-[16]
-Underfull \hbox (badness 10000) in paragraph at lines 1298--1299
+File: 258872_files/258872_57_1.png Graphic file (type bmp)
+<258872_files/258872_57_1.png>
+ [15]
+Underfull \hbox (badness 10000) in paragraph at lines 1238--1239
 
  []
 
-[17]
-Missing character: There is no σ in font [lmroman10-regular]:mapping=tex-text;!
-
-! LaTeX Error: No counter 'none' defined.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.1365 ...idth - 2\tabcolsep) * \real{0.5000}}@{}}
-                                                  
-Your command was ignored.
-Type  I <command> <return>  to replace it with another command,
-or  <return>  to continue without it.
-
-Missing character: There is no ≈ in font [lmroman10-regular]:mapping=tex-text;!
-Missing character: There is no ≈ in font [lmroman10-regular]:mapping=tex-text;!
-
-Package hyperref Warning: Counter 'none' or the representation '\theHnone`
-(hyperref)                don't exist. No target created. on input line 1385.
-
-[18] (CM2607_Part01.aux)
+[16] [17] (258872.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-11-26>
@@ -1610,16 +1583,25 @@ L3 programming layer <2026-11-26>
 LaTeX Font Warning: Size substitutions with differences
 (Font)              up to 0.475pt have occurred.
 
-Package rerunfilecheck Info: File `CM2607_Part01.out' has not changed.
-(rerunfilecheck)             Checksum: D1F77BDB97B74F1AE2EFFD62F844955F;4869.
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `258872.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `258872.out':
+(rerunfilecheck)             Before: <no file>
+(rerunfilecheck)             After:  F6550FAB8A2F751B8442A87C53EDC14F;3656.
  ) 
 Here is how much of TeX's memory you used:
- 33631 strings out of 402353
- 665497 string characters out of 5431261
- 1276558 words of memory out of 5000000
- 62467 multiletter control sequences out of 15000+600000
+ 33603 strings out of 402353
+ 664107 string characters out of 5431261
+ 1276962 words of memory out of 5000000
+ 62448 multiletter control sequences out of 15000+600000
  639589 words of font info for 139 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 116i,9n,121p,1131b,754s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 116i,9n,121p,1284b,754s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on CM2607_Part01.pdf (18 pages).
+Output written on 258872.pdf (17 pages).
