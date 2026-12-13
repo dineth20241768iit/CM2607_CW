@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Student** | A.A Dineth Induwara |
-| **RGU index** | `[RGU_INDEX]` |
+| **RGU index** | 258872|
 | **Module / year** | CM2607, 2026/27 Semester 1 |
 | **Module coordinator** | Prashan Rathnayaka |
 | **Deadline** | 14 December 2026, 12:00 noon |
@@ -16,12 +16,12 @@ The notebook runs top to bottom with no manual steps and no external data files.
 
 | Item | Version |
 |---|---|
-| Python | `[3.15: confirm with uv run python --version]` |
+| Python | 3.15 (confirm with uv run python -version) |
 | NumPy | 2.5.5 |
 | SymPy | 1.14.0 |
-| SciPy | `[version]` |
-| Matplotlib | `[version]` |
-| Jupyter kernel | `ipykernel`, in VS Code with the Jupyter extension |
+| SciPy | 1.18.1 |
+| Matplotlib | 3.11.2 |
+| Jupyter kernel | 7.4.0, in VS Code with the Jupyter extension |
 
 Versions are managed with [uv](https://docs.astral.sh/uv/). If `pyproject.toml` and `uv.lock` are included, the environment can be recreated with:
 
